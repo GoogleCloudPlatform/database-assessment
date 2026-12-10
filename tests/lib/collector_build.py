@@ -35,7 +35,6 @@ __all__ = [
 ARTIFACT_NAMES = {
     "postgres": "db-migration-assessment-collection-scripts-postgres.zip",
     "mysql": "db-migration-assessment-collection-scripts-mysql.zip",
-    "oracle": "db-migration-assessment-collection-scripts-oracle.zip",
     "sqlserver": "db-migration-assessment-collection-scripts-sqlserver.zip",
 }
 
@@ -47,7 +46,6 @@ class CollectorArtifacts:
     dist_dir: Path
     postgres_zip: Path
     mysql_zip: Path
-    oracle_zip: Path
     sqlserver_zip: Path
 
 
@@ -64,9 +62,8 @@ def build_collector_artifacts(project_root: Path) -> CollectorArtifacts:
     dist_dir = project_root / "dist"
     postgres_zip = _artifact_path(dist_dir, "postgres")
     mysql_zip = _artifact_path(dist_dir, "mysql")
-    oracle_zip = _artifact_path(dist_dir, "oracle")
     sqlserver_zip = _artifact_path(dist_dir, "sqlserver")
-    expected_zips = (postgres_zip, mysql_zip, oracle_zip, sqlserver_zip)
+    expected_zips = (postgres_zip, mysql_zip, sqlserver_zip)
 
     all_exist = all(p.exists() for p in expected_zips)
     if not (marker_path.exists() and all_exist):
@@ -96,7 +93,6 @@ def build_collector_artifacts(project_root: Path) -> CollectorArtifacts:
         dist_dir=dist_dir,
         postgres_zip=postgres_zip,
         mysql_zip=mysql_zip,
-        oracle_zip=oracle_zip,
         sqlserver_zip=sqlserver_zip,
     )
 

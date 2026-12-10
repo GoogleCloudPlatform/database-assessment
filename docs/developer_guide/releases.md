@@ -27,7 +27,6 @@ make release bump={major/minor/patch}
 3. Uses `bump-my-version` to increment the version number in:
    - `pyproject.toml`
    - `scripts/masker/dma-collection-masker`
-   - `scripts/collector/oracle/collect-data.sh`
    - `scripts/collector/mysql/collect-data.sh`
    - `scripts/collector/postgres/collect-data.sh`
    - `scripts/collector/sqlserver/instanceReview.ps1`
@@ -65,15 +64,14 @@ When a release is created on GitHub, the `.github/workflows/release.yaml` workfl
 
 1. **Builds Collection Scripts**:
    - Runs `make clean && make build-collector`
-   - Packages Oracle, SQL Server, MySQL, and PostgreSQL collection scripts into `.zip` archives and prepares `dma-collection-masker`
+   - Packages SQL Server, MySQL, and PostgreSQL collection scripts into `.zip` archives and prepares `dma-collection-masker`
 2. **Publishes Release Assets**:
-   - Attaches the 4 database collector `.zip` archives and `dma-collection-masker` to the GitHub Release
+   - Attaches the 3 database collector `.zip` archives and `dma-collection-masker` to the GitHub Release
 
 ## Release Artifacts
 
 Each release includes the following downloadable artifacts:
 
-- `db-migration-assessment-collection-scripts-oracle.zip`
 - `db-migration-assessment-collection-scripts-sqlserver.zip`
 - `db-migration-assessment-collection-scripts-mysql.zip`
 - `db-migration-assessment-collection-scripts-postgres.zip`

@@ -73,7 +73,6 @@ make build-collector
 
 **Output:** Creates in `dist/`:
 
-- `db-migration-assessment-collection-scripts-oracle.zip` (includes `masker/dma-collection-masker`)
 - `db-migration-assessment-collection-scripts-sqlserver.zip` (includes `masker/dma-collection-masker`)
 - `db-migration-assessment-collection-scripts-mysql.zip`
 - `db-migration-assessment-collection-scripts-postgres.zip`
@@ -263,18 +262,6 @@ make docs-serve
 
 **Access:** Opens at `http://localhost:8000`
 
-### `make doc-privs`
-
-Extracts Oracle privilege requirements from code and updates documentation.
-
-**Usage:**
-
-```bash
-make doc-privs
-```
-
-**Output:** Updates `docs/user_guide/shell_scripts/oracle/permissions.md`
-
 ## Version Management
 
 ### `make release`
@@ -304,7 +291,6 @@ make release bump=major
 
 - `pyproject.toml`
 - `scripts/masker/dma-collection-masker`
-- `scripts/collector/oracle/collect-data.sh`
 - `scripts/collector/mysql/collect-data.sh`
 - `scripts/collector/postgres/collect-data.sh`
 - `scripts/collector/sqlserver/instanceReview.ps1`
@@ -336,9 +322,6 @@ uv run pytest -m mysql
 
 # PostgreSQL tests only
 uv run pytest -m postgres
-
-# Oracle tests only
-uv run pytest -m oracle
 
 # SQL Server tests only
 uv run pytest -m mssql

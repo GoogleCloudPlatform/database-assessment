@@ -35,8 +35,6 @@ from tools.lib.container import ContainerRuntime, NoRuntimeAvailableError
 from tools.lib.database import DatabaseContainer, DatabaseError
 from tools.mysql.database import DatabaseConfig as MySQLDatabaseConfig
 from tools.mysql.database import MySQLDatabase
-from tools.oracle.database import DatabaseConfig as OracleDatabaseConfig
-from tools.oracle.database import OracleDatabase
 from tools.postgres.database import DatabaseConfig as PostgresDatabaseConfig
 from tools.postgres.database import PostgreSQLDatabase
 from tools.sqlserver.database import DatabaseConfig as SQLServerDatabaseConfig
@@ -47,7 +45,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "MYSQL_VERSIONS",
-    "ORACLE_VERSIONS",
     "POSTGRES_VERSIONS",
     "SQLSERVER_VERSIONS",
     "SessionContainerManager",
@@ -56,7 +53,6 @@ __all__ = [
     "get_xdist_worker_id",
     "is_xdist_master",
     "mysql_collector_db",
-    "oracle_collector_db",
     "postgres_collector_db",
     "pytest_collection_modifyitems",
     "pytest_sessionfinish",
@@ -79,11 +75,6 @@ MYSQL_VERSIONS = [
     "mysql:8.0",
 ]
 
-ORACLE_VERSIONS = [
-    "gvenzl/oracle-xe:18-slim-faststart",
-    "gvenzl/oracle-free:23-slim-faststart",
-]
-
 SQLSERVER_VERSIONS = [
     "mcr.microsoft.com/mssql/server:2022-latest",
 ]
@@ -99,7 +90,7 @@ def slugify(value: str) -> str:
 
     Examples:
         slugify("postgres:17") -> "postgres-17"
-        slugify("gvenzl/oracle-free:23-slim-faststart") -> "oracle-free-23-slim-faststart"
+        slugify("mcr.microsoft.com/mssql/server:2022-latest") -> "server-2022-latest"
     """
     if "/" in value:
         value = value.rsplit("/", maxsplit=1)[-1]
@@ -207,10 +198,6 @@ class SessionContainerManager:
     def ensure_mysql(self, config: MySQLDatabaseConfig) -> MySQLDatabase:
         """Ensure a MySQL container is running and healthy."""
         return self._ensure_container(MySQLDatabase(self.runtime, config))
-
-    def ensure_oracle(self, config: OracleDatabaseConfig) -> OracleDatabase:
-        """Ensure an Oracle container is running and healthy."""
-        return self._ensure_container(OracleDatabase(self.runtime, config))
 
     def ensure_sqlserver(self, config: SQLServerDatabaseConfig) -> SQLServerDatabase:
         """Ensure a SQL Server container is running and healthy."""
@@ -340,25 +327,6 @@ def mysql_collector_db(
     yield container_manager.ensure_mysql(config)
 
 
-@pytest.fixture(scope="session", params=ORACLE_VERSIONS, ids=slugify)
-def oracle_collector_db(
-    request: pytest.FixtureRequest,
-    container_manager: SessionContainerManager,
-) -> Generator[OracleDatabase, None, None]:
-    """Session-scoped Oracle database container."""
-    image = request.param
-    version_tag = slugify(image)
-
-    config = OracleDatabaseConfig(
-        image=image,
-        container_name=f"dma-test-oracle-collector-{version_tag}",
-        data_volume_name=f"dma-test-oracle-data-{version_tag}",
-        host_port=None,
-    )
-
-    yield container_manager.ensure_oracle(config)
-
-
 @pytest.fixture(scope="session", params=SQLSERVER_VERSIONS, ids=slugify)
 def sqlserver_collector_db(
     request: pytest.FixtureRequest,
@@ -443,7 +411,5 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
             item.add_marker(pytest.mark.xdist_group(f"postgres{group_suffix}"))
         elif "mysql_collector_db" in item.fixturenames:
             item.add_marker(pytest.mark.xdist_group(f"mysql{group_suffix}"))
-        elif "oracle_collector_db" in item.fixturenames:
-            item.add_marker(pytest.mark.xdist_group(f"oracle{group_suffix}"))
         elif "sqlserver_collector_db" in item.fixturenames:
             item.add_marker(pytest.mark.xdist_group(f"sqlserver{group_suffix}"))

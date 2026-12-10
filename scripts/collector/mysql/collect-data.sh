@@ -14,7 +14,7 @@
 # limitations under the License.
 
 # Global variables and constants
-dma_version="4.3.48"
+dma_version="4.3.49"
 collection_user_name=""
 collection_user_pass=""
 conn_str=""
