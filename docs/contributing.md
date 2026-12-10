@@ -35,9 +35,7 @@ information on using pull requests.
 
 ### Testing expectations
 
-- If you modify collection scripts under `scripts/collector/`, run the collection
-  script tests: `uv run pytest -m script_test` (Postgres-only is acceptable when
-  other databases are deferred).
-- Add new script tests under `tests/integration/<db>/test_collection_scripts.py`
-  and include the `script_test` marker. See
-  [Development Commands](developer_guide/commands.md) for the full test matrix.
+- Run `make test-unit` and `make lint` before sending a pull request.
+- Add publisher tests to `tests/unit/test_publish_dma_collectors.py` using
+  `pytest.mark.parametrize`. See [Development Commands](developer_guide/commands.md)
+  for the full command reference.

@@ -16,7 +16,7 @@ make install-uv
 
 ### `make install`
 
-Creates a fresh virtual environment and installs all development dependencies (testing, linting, documentation, and version management).
+Creates a fresh virtual environment and installs all development dependencies (`lint`, `test`, and `docs`).
 
 **Usage:**
 
@@ -57,26 +57,35 @@ Removes the virtual environment completely.
 make destroy
 ```
 
-## Building
+## Staging a release locally
 
-### `make build` / `make build-collector`
+### `make stage-collectors`
 
-Builds database collection script packages (ZIP files) for all supported databases and copies the standalone collection masker script into `dist/`.
+Downloads the allowlisted DMA collector release files from `dl.google.com`, verifies every SHA-256 digest and ZIP archive, writes 20 staged files into `dist/staged`, prints the publishing manifest, and uploads nothing.
 
 **Usage:**
 
 ```bash
-make build
-# or
-make build-collector
+make stage-collectors version=2.0.0
 ```
 
-**Output:** Creates in `dist/`:
+**Direct command:**
 
-- `db-migration-assessment-collection-scripts-sqlserver.zip` (includes `masker/dma-collection-masker`)
-- `db-migration-assessment-collection-scripts-mysql.zip`
-- `db-migration-assessment-collection-scripts-postgres.zip`
-- `dma-collection-masker`
+```bash
+uv run python tools/publish_dma_collectors.py --version 2.0.0 --commit $(git rev-parse HEAD) --staged-dir dist/staged --manifest-path dist/publishing-manifest.json --dry-run
+```
+
+**Publisher flags:**
+
+| Flag | Required | Default | Meaning |
+| :--- | :--- | :--- | :--- |
+| `--version` | yes | none | DMA version to stage, three dot-separated numbers such as `2.0.0`. |
+| `--commit` | yes | none | The 40-character lowercase commit that OSS Exit Gate tags. |
+| `--staged-dir` | yes | none | Directory that receives the 20 staged files. Must not exist or must be empty. |
+| `--manifest-path` | yes | none | File path for the publishing manifest, outside `--staged-dir`. |
+| `--release-mode` | no | `latest` | `latest` or `draft`. Sets the manifest release flags. |
+| `--source-dir` | no | none | Local flat directory with upstream `SHA256SUMS` and the 18 allowlisted files (offline mode). |
+| `--dry-run` | no | off | Stage and verify files, print the manifest, and skip writing the manifest file. |
 
 ### `make clean`
 
@@ -125,22 +134,12 @@ uv run pytest -n 2 --dist loadgroup --cov
 
 ### `make test-unit`
 
-Runs fast unit tests without starting any database containers.
+Runs unit tests without coverage overhead.
 
 **Usage:**
 
 ```bash
 make test-unit
-```
-
-### `make test-integration`
-
-Runs integration and collection script tests against database containers.
-
-**Usage:**
-
-```bash
-make test-integration
 ```
 
 ### `make test-all-pythons`
@@ -158,43 +157,18 @@ make test-all-pythons
 ### Run Specific Tests
 
 ```bash
-# Run specific unit test file
-uv run pytest tests/unit/test_sqlserver_collection_scripts.py
+# Run publisher unit test file
+uv run pytest tests/unit/test_publish_dma_collectors.py
 
 # Run with debugging
-uv run pytest -s --pdb tests/unit/test_sqlserver_collection_scripts.py
+uv run pytest -s --pdb tests/unit/test_publish_dma_collectors.py
 
 # Run tests matching a pattern
-uv run pytest -k "test_postgres"
+uv run pytest -k "test_publish"
 
 # Run tests without coverage
 uv run pytest --no-cov
 ```
-
-### Collection Script Tests
-
-These tests execute the packaged collection scripts inside containers, then validate the output archives.
-They require Docker or Podman.
-
-```bash
-# Run all collection script tests
-uv run pytest -m script_test
-
-# Run Postgres script tests only
-uv run pytest -m "script_test and postgres"
-
-# Skip slow tests
-uv run pytest -m "script_test and not slow"
-```
-
-**Environment variables:**
-
-- `DMA_TEST_KEEP_CONTAINER=1` keeps containers running after the test session.
-- `DMA_TEST_KEEP_VOLUMES=1` keeps container volumes for debugging.
-
-**Structure:** Script tests live under `tests/integration/<db>/test_collection_scripts.py` and
-share session-scoped fixtures from `tests/lib/collector_build.py` and
-`tests/lib/script_executor.py` to avoid rebuilding artifacts per test.
 
 ## Linting and Code Quality
 
@@ -262,80 +236,14 @@ make docs-serve
 
 **Access:** Opens at `http://localhost:8000`
 
-## Version Management
-
-### `make release`
-
-Bumps the version number across all collection scripts and builds documentation.
-
-**Usage:**
-
-```bash
-# Bump patch version (e.g., 4.3.48 → 4.3.49)
-make release bump=patch
-
-# Bump minor version (e.g., 4.3.48 → 4.4.0)
-make release bump=minor
-
-# Bump major version (e.g., 4.3.48 → 5.0.0)
-make release bump=major
-```
-
-**What it does:**
-
-1. Generates documentation (`make docs-build`)
-2. Cleans build artifacts (`make clean`)
-3. Bumps version in all files using `bump-my-version`
-
-**Files updated:**
-
-- `pyproject.toml`
-- `scripts/masker/dma-collection-masker`
-- `scripts/collector/mysql/collect-data.sh`
-- `scripts/collector/postgres/collect-data.sh`
-- `scripts/collector/sqlserver/instanceReview.ps1`
-
-### Manual Version Commands
-
-```bash
-# Show current version
-uv run bump-my-version show current_version
-
-# Dry run version bump
-uv run bump-my-version bump --dry-run patch
-```
-
-## Database-Specific Testing
-
-### Start Test Databases
-
-Test containers are managed automatically by pytest fixtures. Running tests will
-start and stop the required containers as needed.
-
-To keep containers or volumes between runs, set `DMA_TEST_KEEP_CONTAINER=1` or `DMA_TEST_KEEP_VOLUMES=1` in the environment.
-
-### Run Database-Specific Tests
-
-```bash
-# MySQL tests only
-uv run pytest -m mysql
-
-# PostgreSQL tests only
-uv run pytest -m postgres
-
-# SQL Server tests only
-uv run pytest -m mssql
-```
-
 ## Dependency Groups
 
 The project uses UV dependency groups defined in `pyproject.toml`:
 
-- **dev**: All development dependencies (`lint`, `test`, `docs`, and `bump-my-version`)
-- **test**: Test dependencies (`pytest`, `pytest-cov`, `pytest-xdist`, `filelock`, etc.)
-- **lint**: Linting tools (`ruff`, `mypy`, `pre-commit`, etc.)
-- **docs**: Documentation tools (`sphinx`, `sphinx-immaterial`, `myst-parser`, `sphinx-design`, etc.)
-- **build**: Version management tools (`bump-my-version`)
+- **dev**: All development dependencies (`lint`, `test`, and `docs`)
+- **test**: Test dependencies (`pytest`, `pytest-cov`, and `pytest-xdist`)
+- **lint**: Linting tools (`ruff`, `mypy`, `pre-commit`, `pyyaml`, `types-pyyaml`)
+- **docs**: Documentation tools (`sphinx`, `sphinx-immaterial`, `myst-parser`, `sphinx-design`)
 
 ### Install Specific Groups
 
@@ -353,14 +261,12 @@ uv sync --group docs --group lint
 ## Quick Reference
 
 | Task | Command |
-|------|---------|
+| :--- | :--- |
 | Set up environment | `make install` |
 | Run all tests | `make test` |
 | Run unit tests | `make test-unit` |
-| Run integration tests | `make test-integration` |
 | Run linting | `make lint` |
-| Build collector packages | `make build` |
+| Stage a release locally | `make stage-collectors version=2.0.0` |
 | Clean artifacts | `make clean` |
 | Build docs | `make docs-build` |
 | Serve docs | `make docs-serve` |
-| Bump version | `make release bump=patch` |

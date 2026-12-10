@@ -15,16 +15,31 @@ name: release
 
 on:
   workflow_dispatch:
-  release:
-    types:
-      - created
+    inputs:
+      dma_version:
+        description: "DMA version to publish, for example 2.0.0"
+        required: true
+        type: string
+      release_mode:
+        description: "latest marks the release as Latest. draft creates an unpublished draft."
+        required: false
+        type: choice
+        default: latest
+        options:
+          - latest
+          - draft
+      dry_run:
+        description: "Stage and check only. Nothing leaves the runner."
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.head_ref }}
-  cancel-in-progress: true
+  group: release
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -32,16 +47,43 @@ defaults:
 
 env:
   STABLE_PYTHON_VERSION: "3.13"
+  DMA_VERSION: ${{ inputs.dma_version }}
+  RELEASE_MODE: ${{ inputs.release_mode }}
+  DRY_RUN: ${{ inputs.dry_run }}
+  WIF_PROVIDER: projects/305452601764/locations/global/workloadIdentityPools/builders/providers/github
+  AR_PROJECT: oss-exit-gate-prod
+  AR_LOCATION: us
+  AR_REPOSITORY: database-assessment--githubreleases
+  AR_PACKAGE: database-assessment
+  MANIFEST_TRIGGER_PATH: gs://oss-exit-gate-prod-projects-bucket/database-assessment/githubreleases/manifests
 
 jobs:
-  collection-scripts:
-    name: Package collections scripts for release
+  stage:
+    name: Stage DMA collectors
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+
+      - name: Check the version format
+        run: |
+          if [[ "${DMA_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version ${DMA_VERSION} accepted."
+          else
+            echo "dma_version must look like 2.0.0." >&2
+            exit 1
+          fi
+
+      - name: Fail if the tag already exists
+        run: |
+          existing="$(git ls-remote --tags origin "refs/tags/v${DMA_VERSION}")"
+          if [ -n "${existing}" ]; then
+            echo "Tag v${DMA_VERSION} already exists." >&2
+            exit 1
+          fi
 
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
@@ -49,31 +91,119 @@ jobs:
       - name: Set up Python
         run: uv python install "${STABLE_PYTHON_VERSION}"
 
-      - name: Building & Package Collector
-        run: make clean && make build-collector
+      - name: Stage release files
+        run: |
+          args=(
+            --version "${DMA_VERSION}"
+            --commit "${GITHUB_SHA}"
+            --staged-dir "${RUNNER_TEMP}/staged"
+            --manifest-path "${RUNNER_TEMP}/manifest/release-${DMA_VERSION}-${GITHUB_RUN_ID}.json"
+            --release-mode "${RELEASE_MODE}"
+          )
+          if [ "${DRY_RUN}" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          uv run --no-project --python "${STABLE_PYTHON_VERSION}" \
+            python tools/publish_dma_collectors.py "${args[@]}"
+
+      - name: Check staged files
+        working-directory: ${{ runner.temp }}/staged
+        run: |
+          sha256sum --check --strict SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 18
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 20
+
+      - name: Write summary
+        working-directory: ${{ runner.temp }}/staged
+        run: |
+          {
+            echo "## Staged DMA collectors v${DMA_VERSION}"
+            echo
+            echo "Release mode: ${RELEASE_MODE}"
+            echo
+            echo "Dry run: ${DRY_RUN}"
+            echo
+            echo '```'
+            ls -l
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: collections
-          path: |
-            dist/*.zip
-            dist/dma-collection-masker
+          name: staged-release
+          path: ${{ runner.temp }}/staged
           if-no-files-found: error
-          overwrite: true
+          retention-days: 7
+
+      - if: ${{ inputs.dry_run == false }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publishing-manifest
+          path: ${{ runner.temp }}/manifest
+          if-no-files-found: error
+          retention-days: 7
 
   publish:
-    name: Publish release
+    name: Hand off to OSS Exit Gate
     needs:
-      - collection-scripts
+      - stage
+    if: ${{ inputs.dry_run == false && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      id-token: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          path: dist
-          merge-multiple: true
+          name: staged-release
+          path: staged
 
-      - name: Add assets to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          files: dist/*
+          name: publishing-manifest
+          path: manifest
+
+      - name: Check downloaded files
+        run: |
+          test "$(find staged -maxdepth 1 -type f | wc -l)" -eq 20
+          test "$(find manifest -maxdepth 1 -type f | wc -l)" -eq 1
+          test -f "manifest/release-${DMA_VERSION}-${GITHUB_RUN_ID}.json"
+
+      - name: Sign in with workload identity federation
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+
+      - name: Set up the cloud CLI
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: Delete existing version in Artifact Registry
+        run: |
+          if gcloud artifacts versions describe "${DMA_VERSION}" \
+            --project="${AR_PROJECT}" \
+            --repository="${AR_REPOSITORY}" \
+            --location="${AR_LOCATION}" \
+            --package="${AR_PACKAGE}" >/dev/null 2>&1; then
+            gcloud artifacts versions delete "${DMA_VERSION}" \
+              --project="${AR_PROJECT}" \
+              --repository="${AR_REPOSITORY}" \
+              --location="${AR_LOCATION}" \
+              --package="${AR_PACKAGE}" \
+              --quiet
+          fi
+
+      - name: Upload release files to Artifact Registry
+        run: |
+          gcloud artifacts generic upload \
+            --project="${AR_PROJECT}" \
+            --repository="${AR_REPOSITORY}" \
+            --location="${AR_LOCATION}" \
+            --package="${AR_PACKAGE}" \
+            --version="${DMA_VERSION}" \
+            --source-directory=staged
+
+      - name: Copy the manifest to the trigger path
+        run: |
+          gcloud storage cp \
+            "manifest/release-${DMA_VERSION}-${GITHUB_RUN_ID}.json" \
+            "${MANIFEST_TRIGGER_PATH}/release-${DMA_VERSION}-${GITHUB_RUN_ID}.json"

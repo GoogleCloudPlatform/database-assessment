@@ -4,18 +4,16 @@ hide-toc: true
 
 # Database Migration Assessment
 
-## Moving Database Workloads to Google Cloud
-
-* Get the recommended Google Cloud configuration for your current SQL Server, PostgreSQL, and MySQL environments.
-* Facts-based approach to sizing that leverages metadata from your environment.
+This site documents the standalone DMA collector archives distributed for database migration assessments on Google Cloud.
 
 ## Quick Start
 
-Download the collection scripts from the latest release. Instructions for execution are included in the README bundled with the collection scripts.
+See [DMA Collectors](user_guide/collectors.md) for the full engine download table and verification commands.
 
-* [MSSQL](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-sqlserver.zip)
-* [Postgres](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-postgres.zip)
-* [MySQL](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-mysql.zip)
+* Primary download location: [dl.google.com](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS)
+* Secondary download location: [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest)
+
+Looking for DMA Classic `4.3.49` (SQL Server, MySQL, and PostgreSQL)? See [DMA Classic](user_guide/dma_classic.md).
 
 ```{toctree}
 :hidden:
