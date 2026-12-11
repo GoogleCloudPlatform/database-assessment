@@ -23,8 +23,6 @@ ERROR := $(shell printf "$(RED)✖$(NC)")
 MAKEFLAGS += --no-print-directory
 
 BUILD_DIR             =dist
-COLLECTOR_SRC_DIR     =scripts/collector
-COLLECTOR_PACKAGE     =db-migration-assessment-collection-scripts
 BASE_DIR              =$(shell pwd)
 
 # If uv.toml exists, assume we need to force public PyPI for pip (used by pre-commit)
@@ -100,27 +98,11 @@ destroy:                                            ## Destroy the virtual envir
 	@echo "${OK} Virtual environment destroyed 🗑️"
 
 
-.PHONY: build-collector
-build-collector: 										## Build the collector SQL scripts.
-	@tools/build-collector.sh
-
-.PHONY: package-collector
-package-collector:
-	@tools/build-collector.sh
-
-.PHONY: build
-build: clean                                        ## Build and package the collection scripts
-	@$(MAKE) build-collector
-	@echo "=> Collector package build complete..."
-
-.PHONY: release
-release:                                           ## Bump version and create release tag
-	@echo "${INFO} Preparing for release... 📦"
-	@make docs-build
-	@make clean
-	@uv run bump-my-version bump $(bump)
-	@uv run bump-my-version show current_version
-	@echo "${OK} Release complete 🎉"
+.PHONY: stage-collectors
+stage-collectors:                                   ## Stage DMA collector release files locally (version=X.Y.Z)
+	@if [ -z "$(version)" ]; then echo "${ERROR} Usage: make stage-collectors version=X.Y.Z"; exit 1; fi
+	@rm -rf $(BUILD_DIR)/staged
+	@uv run python tools/publish_dma_collectors.py --version $(version) --commit $$(git rev-parse HEAD) --staged-dir $(BUILD_DIR)/staged --manifest-path $(BUILD_DIR)/publishing-manifest.json --dry-run
 
 ###############
 # docs        #
@@ -154,12 +136,6 @@ test-unit:                                          ## Run unit tests only (no c
 	@echo "=> Running unit tests"
 	@uv run pytest tests/unit -n 0 --no-cov
 	@echo "=> Unit tests complete"
-
-.PHONY: test-integration
-test-integration:                                   ## Run integration and collection script tests
-	@echo "=> Running integration tests"
-	@uv run pytest tests/integration -n 2 --dist loadgroup --no-cov
-	@echo "=> Integration tests complete"
 
 .PHONY: test-all-pythons
 test-all-pythons:                                   ## Run the tests against all Python versions

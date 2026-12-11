@@ -7,7 +7,6 @@ To begin local development, clone the [GoogleCloudPlatform/database-assessment](
 - **Python 3.10+** (UV will manage Python versions for you)
 - **Git** for version control
 - **UV** package manager (installed automatically via `make install-uv`)
-- **Docker** or **Podman** (required only for running container-backed integration tests)
 
 ## Quick Start
 
@@ -28,7 +27,7 @@ make install
 This command will:
 - Pin Python to version 3.12
 - Create a virtual environment at `.venv/`
-- Install all development dependencies (`lint`, `test`, `docs`, and `build` groups) via `uv sync --dev`
+- Install all development dependencies (`lint`, `test`, and `docs` groups) via `uv sync --dev`
 - Install pre-commit hooks for code quality checks
 
 ### 3. Activate the Virtual Environment (Optional)
@@ -62,8 +61,8 @@ make test-unit
 # Run linting
 make lint
 
-# Build collector script packages
-make build
+# Stage a release locally (needs network access)
+make stage-collectors version=2.0.0
 ```
 
 ## IDE Setup

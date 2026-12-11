@@ -1,126 +1,80 @@
 # Releases
 
-This document describes the release process for the Database Migration Assessment collection scripts.
+Releases are DMA collector files that already exist on `dl.google.com`. The release workflow verifies those files and hands them off to OSS Exit Gate, which creates the Git tag and GitHub Release.
 
-## Prerequisites
+## What a release contains
 
-- Clean, up-to-date copy of the `main` branch
-- All tests passing (`make test`)
-- All linting checks passing (`make lint`)
-- Documentation built successfully (`make docs-build`)
-- Collaborator access to the repository
+Each published GitHub Release attaches 19 files:
 
-## Release Process
+- 16 DMA collector ZIP archives (eight engines across Linux and Windows)
+- `LICENSE`
+- `NOTICE`
+- `SHA256SUMS` (18 checksum lines covering the 16 ZIPs, `LICENSE`, and `NOTICE`)
 
-A release consists of two steps executed from a tested and linted `main` branch:
+Server artifacts (wheels, onefile binaries, container images, deploy kits, third-party source bundles, SBOMs, and release notes files) are never published. The release body is always rendered from the fixed template in `tools/publish_dma_collectors.py` and staged as `EXIT_GATE_CHANGELOG`, which OSS Exit Gate uses as the release description without attaching it as a file.
 
-### Step 1: Bump Version
+## Workflow inputs
 
-```bash
-make release bump={major/minor/patch}
-```
+Start `.github/workflows/release.yaml` manually (`workflow_dispatch`) with these inputs:
 
-**What this does:**
+| Input | Type | Required | Default | Meaning |
+| :--- | :--- | :--- | :--- | :--- |
+| `dma_version` | string | yes | none | DMA version to publish, for example `2.0.0`. |
+| `release_mode` | choice | no | `latest` | `latest` marks the release as Latest; `draft` creates an unpublished draft. |
+| `dry_run` | boolean | no | `true` | Stage and verify files only. Nothing leaves the runner. |
 
-1. Generates documentation (`make docs-build`)
-2. Cleans build artifacts (`make clean`)
-3. Uses `bump-my-version` to increment the version number in:
-   - `pyproject.toml`
-   - `scripts/masker/dma-collection-masker`
-   - `scripts/collector/mysql/collect-data.sh`
-   - `scripts/collector/postgres/collect-data.sh`
-   - `scripts/collector/sqlserver/instanceReview.ps1`
+## Dry run
 
-**Version Increments:**
+Start the `release` workflow with `dma_version` and leave `dry_run` checked (`true`).
 
-- `patch`: Bug fixes and minor changes (4.3.48 → 4.3.49)
-- `minor`: New features, backward compatible (4.3.48 → 4.4.0)
-- `major`: Breaking changes (4.3.48 → 5.0.0)
+The `stage` job verifies that `dma_version` is three dot-separated numbers and that tag `v<dma_version>` does not already exist, downloads and checks the 18 allowlisted files from `dl.google.com`, verifies every ZIP archive (`VERSION.txt` and `LICENSE`), writes `SHA256SUMS` and `EXIT_GATE_CHANGELOG`, runs `sha256sum --check --strict`, posts the staged file list to the job summary, and uploads the `staged-release` workflow artifact (7-day retention). The `publish` job is skipped.
 
-**Example:**
+## Publish
 
-```bash
-# For a bug fix release
-make release bump=patch
+Run the `release` workflow from `main` with `dry_run` unchecked (`false`). After `stage` succeeds and uploads both `staged-release` and `publishing-manifest`, the `publish` job runs in four steps:
 
-# For a new feature release
-make release bump=minor
+1. Sign in with workload identity federation (`id-token: write`).
+2. Delete any existing version `${DMA_VERSION}` of package `${AR_PACKAGE}` in Artifact Registry.
+3. Upload the 20 staged files to Artifact Registry with `gcloud artifacts generic upload`.
+4. Copy `release-${DMA_VERSION}-${GITHUB_RUN_ID}.json` to the Cloud Storage manifest trigger path.
 
-# For a breaking change release
-make release bump=major
-```
+OSS Exit Gate then creates tag `v<dma_version>` at the workflow commit and publishes the GitHub Release. `latest` marks it as `Latest`; `draft` creates an unpublished draft.
 
-### Step 2: Push to Trigger Release
+## Resource names
 
-Commit the version bump, create a GitHub release/tag, and push:
+| `env` name | Value |
+| :--- | :--- |
+| `WIF_PROVIDER` | `projects/305452601764/locations/global/workloadIdentityPools/builders/providers/github` |
+| `AR_PROJECT` | `oss-exit-gate-prod` |
+| `AR_LOCATION` | `us` |
+| `AR_REPOSITORY` | `database-assessment--githubreleases` |
+| `AR_PACKAGE` | `database-assessment` |
+| `MANIFEST_TRIGGER_PATH` | `gs://oss-exit-gate-prod-projects-bucket/database-assessment/githubreleases/manifests` |
 
-```bash
-git push --follow-tags
-```
+These six values are public-safe literals in `.github/workflows/release.yaml`, so any change goes through a pull request. Sign-in uses direct workload identity federation with no service account and no stored repository secret or variable.
 
-## Release Workflow
+## After a publish
 
-When a release is created on GitHub, the `.github/workflows/release.yaml` workflow automatically:
+1. Confirm tag `v<dma_version>` and the expected `Latest` (or draft) status on the [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases) page.
+2. Confirm all 19 expected file names are attached (no `EXIT_GATE_CHANGELOG` and no server artifacts).
+3. Download `SHA256SUMS` and an archive from the release and verify with `sha256sum --check --ignore-missing SHA256SUMS`.
 
-1. **Builds Collection Scripts**:
-   - Runs `make clean && make build-collector`
-   - Packages SQL Server, MySQL, and PostgreSQL collection scripts into `.zip` archives and prepares `dma-collection-masker`
-2. **Publishes Release Assets**:
-   - Attaches the 3 database collector `.zip` archives and `dma-collection-masker` to the GitHub Release
+## When a run fails
 
-## Release Artifacts
+Running the workflow again after a failure is supported because the `publish` job deletes any leftover upload for `${DMA_VERSION}` before uploading.
 
-Each release includes the following downloadable artifacts:
+| Failure | What to do |
+| :--- | :--- |
+| `dma_version` format rejected (`v2.0.0`, `2.0`, prerelease) | Re-run with a three-part version such as `2.0.0`. |
+| Tag `v<dma_version>` already exists | Confirm whether that version was already published; never overwrite an existing release tag. |
+| `git ls-remote` cannot reach the remote | Retry the workflow once GitHub connectivity recovers. |
+| Publisher exits 1 (missing file, checksum mismatch, or archive error) | Inspect the `stage` log, verify the upstream release on `dl.google.com`, and re-run once fixed. |
+| `publish` job skipped when `dry_run=false` | Confirm the run was dispatched from `main` (`refs/heads/main`). |
+| Sign-in refused | Verify the workflow ran from `main` without a deployment environment and confirm the workload identity provider binding. |
+| Upload succeeded, manifest copy failed | Re-run the workflow for the same version; the delete step clears the previous upload before re-uploading. |
+| Two runs started at once | The `release` concurrency group queues the second run until the first finishes. |
 
-- `db-migration-assessment-collection-scripts-sqlserver.zip`
-- `db-migration-assessment-collection-scripts-mysql.zip`
-- `db-migration-assessment-collection-scripts-postgres.zip`
-- `dma-collection-masker`
+## Tag scheme
 
-## Versioning Strategy
-
-This project follows [Semantic Versioning](https://semver.org/) (SemVer):
-
-- **MAJOR.MINOR.PATCH** (e.g., 4.3.48)
-- Git tags use the format `v{version}` (e.g., `v4.3.48`)
-
-### When to Bump Each Part
-
-**MAJOR** (Breaking Changes):
-
-- Changed command-line argument formats
-- Removed support for database versions
-- Incompatible changes to collection script output formats
-
-**MINOR** (New Features):
-
-- New database support or new collection queries
-- New collection script features or options
-
-**PATCH** (Bug Fixes):
-
-- Bug fixes in existing collection queries or scripts
-- Documentation updates
-- Security patches
-
-## Testing a Release Locally
-
-Before pushing:
-
-```bash
-# Bump version
-make release bump=patch
-
-# Build collector packages
-make build
-
-# Verify collection scripts and masker in dist/
-ls -lh dist/
-```
-
-## Additional Resources
-
-- [GitHub Actions Release Workflow](https://github.com/GoogleCloudPlatform/database-assessment/blob/main/.github/workflows/release.yaml)
-- [Semantic Versioning](https://semver.org/)
-- [UV Documentation](https://github.com/astral-sh/uv)
-- [bump-my-version Documentation](https://github.com/callowayproject/bump-my-version)
+- `v<version>` (for example `v2.0.0`): DMA collector releases, created by OSS Exit Gate (never pushed manually by a maintainer).
+- `classic-v<version>` (for example `classic-v4.3.49`): DMA Classic historical tags.
