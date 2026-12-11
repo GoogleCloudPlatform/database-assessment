@@ -8,8 +8,6 @@ The DMA MySQL and MariaDB collector provides standalone offline scripts (`collec
 - **Windows**: [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The MySQL collector writes pipe-delimited (`|`) `dma__mysql_*.csv` files and `dma_manifest.json`. It gathers global variables, status counters, storage engines (`InnoDB`, `MyRocks`, `Aria`), schemas, tables, columns, indexes, constraints, partitions, and routines. It also collects `performance_schema` wait and statement summaries and OS or cloud telemetry. MariaDB is detected automatically.

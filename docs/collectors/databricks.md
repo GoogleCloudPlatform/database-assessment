@@ -8,8 +8,6 @@ The DMA Databricks collector gathers workspace metadata, Unity Catalog object in
 - **Windows**: [dma-collector-databricks-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 Both standalone scripts query Unity Catalog `system.*` tables with a default **30-day** lookback window:

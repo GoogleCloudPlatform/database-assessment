@@ -8,8 +8,6 @@ The DMA SAP Adaptive Server Enterprise (SAP ASE) collector targets **SAP ASE 15.
 - **Windows**: [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The SAP ASE collector writes pipe-delimited (`|`) CSV files and `dma_manifest.json`. It captures server configuration, devices and segments, data caches, tables, columns, indexes, procedural construct counts (`source_details`), and MDA (`mon*`) telemetry without exporting table rows or raw SQL text.

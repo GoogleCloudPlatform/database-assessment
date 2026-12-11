@@ -8,8 +8,6 @@ The DMA Microsoft SQL Server collector provides standalone offline scripts (`col
 - **Linux / macOS**: [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The SQL Server collector writes pipe-delimited (`|`) `dma__mssql_*.csv` files and `dma_manifest.json`. It captures:

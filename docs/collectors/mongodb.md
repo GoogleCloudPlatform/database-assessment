@@ -8,8 +8,6 @@ The DMA MongoDB collector provides offline scripts (`collect-data.sh` on Linux a
 - **Windows**: [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The MongoDB collector inspects cluster topology, WiredTiger storage and cache statistics, collection and index catalogs, and sampled BSON document structures (`$sample` with `.find().limit(N)` fallback). It never exports customer document values.

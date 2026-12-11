@@ -19,7 +19,7 @@ Select an engine for prerequisites, read-only grants, CLI flags, and masking opt
 | [PostgreSQL](collectors/postgres.md) | [dma-collector-postgres-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-linux.zip) | [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip) |
 | [SAP ASE](collectors/sybase.md) | [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip) | [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip) |
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest). To pin a specific version instead of `latest`, replace `latest` with a release version such as `2.0.0`:
+To pin a specific version instead of `latest`, replace `latest` with a release version such as `2.0.0`:
 
 ```text
 https://dl.google.com/database-migration-accelerator/releases/2.0.0/dma-collector-postgres-linux.zip

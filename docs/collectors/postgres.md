@@ -8,8 +8,6 @@ The DMA PostgreSQL collector provides standalone offline scripts (`collect-data.
 - **Windows**: [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The PostgreSQL collector writes pipe-delimited (`|`) `dma__postgres_*.csv` files and `dma_manifest.json`. It captures instance settings, databases, schemas, tables, columns, indexes, constraints, partitions, sequences, extensions, and PL/pgSQL construct counts (`source_details`). It also collects replication status, WAL configuration, `pg_stat_statements`, optional workload extension history, and OS or cloud telemetry.

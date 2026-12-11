@@ -8,8 +8,6 @@ The DMA Oracle collector provides standalone offline scripts (`collect-data.sh` 
 - **Windows**: [dma-collector-oracle-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The Oracle collector writes pipe-delimited (`|`) `dma__oracle_*.csv` files and `dma_manifest.json`. It captures `CDB$ROOT` and PDB topology, schema objects, PL/SQL construct counts (`source_details`), and tablespace and segment storage. It also gathers Exadata HCC, Database In-Memory, Exadata cell offload metrics, workload history, and OS or cloud telemetry.

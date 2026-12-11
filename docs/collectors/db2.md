@@ -8,8 +8,6 @@ The DMA IBM Db2 collector supports **IBM Db2 LUW** 10.5–12.1+, Db2 Warehouse, 
 - **Windows**: [dma-collector-db2-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Overview
 
 The Db2 collector writes pipe-delimited (`|`) `dma__db2_*.csv` files and `dma_manifest.json`. It captures catalog metadata, `DBMCFG` and `DBCFG` settings, `REG_VARIABLES`, buffer pools, tablespaces, tables, columns, and indexes. It also collects enterprise feature flags, procedural construct counts (`source_details`), and `MON_GET_*` telemetry without exporting table rows or raw SQL text.
