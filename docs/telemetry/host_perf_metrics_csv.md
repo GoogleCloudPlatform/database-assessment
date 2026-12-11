@@ -1,45 +1,45 @@
 # Custom Host Performance CSV (`host_perf_metrics.csv`)
 
-When historical metrics live in an external monitoring system—such as Prometheus, Thanos, VictoriaMetrics, Datadog, Dynatrace, New Relic, Zabbix, SolarWinds, VMware vCenter, or a data warehouse—you can supply them to DMA as a `host_perf_metrics.csv` file.
+You can supply historical metrics from an external monitoring system to DMA as a `host_perf_metrics.csv` file. Supported sources include Prometheus, Thanos, VictoriaMetrics, Datadog, Dynatrace, New Relic, Zabbix, SolarWinds, VMware vCenter, and data warehouses.
 
 Custom host performance CSVs apply to host- and instance-based engines (Oracle, PostgreSQL, MySQL/MariaDB, SQL Server, IBM Db2, SAP ASE, and MongoDB). Databricks workspaces read utilization directly from Unity Catalog system tables instead.
 
-## Delivery Modes
+## Delivery modes
 
 You can provide `host_perf_metrics.csv` in two ways:
 
-1. **Bundled inside a collector archive**: Place `host_perf_metrics.csv` at the root of a DMA `.zip`, `.tar`, `.tgz`, or `.tar.gz` collection archive before uploading it for assessment.
+1. **Bundled inside a collector archive**: Place `host_perf_metrics.csv` or `host_perf_metrics.csv.gz` at the root of a DMA `.zip`, `.tar`, `.tgz`, or `.tar.gz` collection archive before uploading it.
 2. **Uploaded as a standalone file**: Upload a standalone `.csv`, `.tsv`, or `.txt` file (raw or `.gz`), or bundle one or more files inside a `.zip`, `.tar`, `.tgz`, or `.tar.gz` archive. Standalone uploads link automatically to matching databases by hostname regardless of upload order.
 
-### Hostname Matching
+### Hostname matching
 
 - **Exact hostname match first**: DMA matches `machine_name` (case-insensitive, trimmed) against hostnames discovered in your collections.
-- **Short-hostname fallback**: When one side reports an FQDN (`sql-prod-01.example.com`) and the other reports a short name (`sql-prod-01`), DMA matches them when the short prefix is non-numeric (never an IPv4 address) and maps to a single host.
+- **Short-hostname fallback**: When one side reports an FQDN (`sql-prod-01.example.com`) and the other reports a short name (`sql-prod-01`), DMA matches them when each side maps the short prefix to a single host. Standalone uploads exclude numeric and IP literals from short-name matching.
 - **Single-instance fallback**: Inside a bundled archive, an unmatched `machine_name` maps to the archive's instance only when both the archive and the CSV contain exactly one host. Multi-host CSVs never collapse onto a single instance.
 
-## CSV Format & Column Reference
+## CSV format and columns
 
-Files can use **comma (`,`)**, **pipe (`|`)**, **tab (`\t`)**, or **semicolon (`;`)** delimiters and must start with a header row. Column names are matched case-insensitively after replacing spaces, slashes (`/`), and hyphens (`-`) with underscores (`_`).
+Files can use **comma (`,`)**, **pipe (`|`)**, **tab (`\t`)**, or **semicolon (`;`)** delimiters and must start with a header row. Column names match case-insensitively after converting non-alphanumeric characters (such as spaces, slashes, and hyphens) to underscores (`_`) and trimming leading or trailing underscores.
 
 Only **`machine_name`**, **`timestamp`**, and **at least one recognized metric column** are required. Include only the metrics your monitoring tool tracks; omitted columns fall back to collector-gathered telemetry.
 
-### Identity & Window Columns
+### Identity and window columns
 
 | Accepted Header(s) | Normalized Name | Required | Description |
 | :--- | :--- | :---: | :--- |
 | `machine_name`, `machine name`, `host_name`, `hostname` | `machine_name` | **Yes** | Hostname of the database server (for example, `db-prod-01` or `db-prod-01.example.com`). |
 | `timestamp`, `sample_time_utc`, `time` | `timestamp` | **Yes** | Sample timestamp. ISO-8601 strings with timezone offsets (`2026-05-26T09:00:00-05:00`, `2026-05-26T14:00:00Z`) convert to UTC; naive timestamps (`YYYY-MM-DD HH:MM:SS` or `MM/DD/YYYY HH:MM:SS`) are treated as UTC. |
-| `record_type`, `record type` | `record_type` | No | Reporting mode: `average` (or `averages`), `incremental`, or `cumulative`. Defaults to **`average`** when omitted or blank. |
+| `record_type`, `record type` | `record_type` | No | Reporting mode: `average` (`averages`, `gauge`), `incremental` (`delta`), or `cumulative` (`counter`). Defaults to **`average`** when omitted or blank. |
 | `instance_name`, `instance name` | `instance_name` | No | Optional instance name used to separate multiple instances on the same host. |
 | `database_name`, `database name` | `database_name` | No | Optional database or PDB name used to scope database-level metrics on multi-database instances. |
 
-### Recognized Metric Columns (At Least One Required)
+### Recognized metric columns (at least one required)
 
 | Category | Accepted Header(s) | Units (`average`) | Units (`incremental` / `cumulative`) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **CPU (%)** | `cpu_utilization`, `cpu utilization` | `0.0`–`100.0` `%` | `%-seconds` (`delta / dt_sec`) | Uses the `0..100` percentage scale (`1.0` means 1%, never 100%). |
 | **CPU Busy Time** | `cpu_busy_seconds`, `cpu busy seconds` | `busy_sec / sec` | `busy_seconds` | Converts to host CPU % using logical CPU count and populates active CPU cores. |
-| **CPU Cores** | `cpu_cores_used`, `cpu cores used` | Active cores (`vCPU`) | Core-seconds | Gauge in `average` mode; also derives host CPU % when logical CPU count is known. |
+| **CPU Cores** | `cpu_cores_used`, `cpu cores used` | Active cores (`vCPU`) | Active cores (vCPU) (gauge) | Point-in-time active core gauge in all modes; also derives host CPU % when logical CPU count is known. |
 | **Memory Used** | `memory_used`, `memory used` | Bytes | Bytes (gauge) | Point-in-time memory used; derives utilization % and available memory when host RAM is known. |
 | **Memory (%)** | `memory_utilization`, `memory utilization` | `0.0`–`100.0` `%` | `%` (gauge) | Clamped to `0..100`. |
 | **Free Memory** | `available_memory_mb`, `available memory mb` | MiB | MiB (gauge) | Available host memory in MiB. |
@@ -55,41 +55,43 @@ Only **`machine_name`**, **`timestamp`**, and **at least one recognized metric c
 | **Query Time Rate** | `query_duration_ms_per_sec`, `query duration ms per sec` | `ms / sec` | Milliseconds | Total query execution time accumulated per wall-clock second (also derives average active sessions). |
 | **WAL / Redo Rate** | `wal_redo_bytes_per_sec`, `wal redo bytes per sec` | Bytes/sec | Bytes | Write-ahead log or redo generation rate. |
 
-## `record_type` Semantics
+## `record_type` semantics
 
-DMA computes deltas per `(machine_name, instance_name, database_name)` series in UTC timestamp order:
+DMA computes deltas per `(machine_name, instance_name, database_name, record_type)` series in UTC timestamp order. The first row of an `incremental` or `cumulative` counter series establishes the baseline, and duplicate or non-increasing timestamps are skipped.
 
-| `record_type` | Meaning | Rate Calculation |
+| `record_type` | Meaning | Rate calculation |
 | :--- | :--- | :--- |
-| **`average`** / **`averages`** *(default)* | Values are already per-second rates or point-in-time gauges. | Used directly. |
-| **`incremental`** | Counter columns hold the delta accumulated since the previous row in the same series. | Divided by elapsed seconds (`value / dt_sec`). Gauge columns (`memory_*`, `cpu_cores_used`, `active_connections`) keep their point-in-time reading. |
-| **`cumulative`** | Counter columns hold monotonically increasing totals since boot or service start. | Computed as `(value - prev_value) / dt_sec`. Counter resets (`value < prev_value`) are skipped without emitting negative spikes. |
+| **`average`**, **`averages`**, or **`gauge`** *(default)* | Values are already per-second rates or point-in-time gauges. | Used directly. |
+| **`incremental`** or **`delta`** | Counter columns hold the delta accumulated since the previous row in the same series. | Divided by elapsed seconds (`value / dt_sec`). Gauge columns (`memory_*`, `cpu_cores_used`, `active_connections`) keep their point-in-time reading. |
+| **`cumulative`** or **`counter`** | Counter columns hold monotonically increasing totals since boot or service start. | Computed as `(value - prev_value) / dt_sec`. Counter resets (`value < prev_value`) are skipped without emitting negative spikes. |
 
-## Source Precedence & Masking (`--mask` / `-Mask`)
+## Source precedence and masking
 
-### Per-Signal-Family Precedence
+### Per-signal-family precedence
 
 Metrics from `host_perf_metrics.csv` take top priority **for the specific signal families they include**:
 
 `Custom Performance CSV` > `Native Engine History` > `Cloud Metrics` > `OS Host History` > `Live Delta Counters`
 
-For example, if your CSV supplies `cpu_utilization` and `disk_io_ops` but omits memory and query counters, DMA uses your CSV for CPU and IOPS while keeping the collector's memory and query metrics on the same host.
+For example, suppose your CSV supplies `cpu_utilization` and `disk_io_ops` without memory or query counters. DMA uses your CSV for CPU and IOPS while keeping the collector's memory and query metrics on that host.
 
-### Consistent Masking (`--mask` / `-Mask`)
+### Consistent masking (`--mask` / `-Mask`)
 
-The standalone collector masking scripts recognize `host_perf_metrics.csv` and pseudonymize:
+The standalone masking scripts (`mask-collection.sh` and `Invoke-DmaMaskCollection.ps1`) recognize `host_perf_metrics.csv` inside a directory or archive and pseudonymize `.csv` files (not `.tsv`, `.txt`, or `.gz`):
 
-- `machine_name` -> `HOST_<12hex>`
-- `instance_name` -> `INST_<12hex>`
-- `database_name` -> `DB_<12hex>`
+| Column | Pseudonym |
+| :--- | :--- |
+| `machine_name` | `HOST_<12hex>` |
+| `instance_name` | `INST_<12hex>` |
+| `database_name` | `DB_<12hex>` |
 
-Use the same `--mask-salt` (`-MaskSalt` in PowerShell) across your collector archive and `host_perf_metrics.csv` so hostnames and database names still link without exposing production identifiers.
+Pass the same `--mask-salt` (`-MaskSalt` in PowerShell) to `collect-data.sh` or `collect-data.ps1` across your collector archive and CSV. When calling `mask-collection.sh` or `Invoke-DmaMaskCollection.ps1` directly, pass `--salt` (`-Salt`), using at least 32 hexadecimal characters on Linux and UNIX.
 
-## Export Recipes
+## Export recipes
 
-### 1. Linux `sysstat` / `sadf` History (`record_type = average`)
+### 1. Linux `sysstat` / `sadf` history (`record_type = average`)
 
-Extract historical CPU (`-u`), block/device I/O (`-b` or `-d`), and network (`-n DEV`) averages from `/var/log/sa/sa*`, `/var/log/sysstat/sa*`, or any `sar -o` binary datafile passed as an argument using portable POSIX `awk`:
+This Bash script extracts historical CPU (`-u`), block or device I/O (`-b` or `-d`), and network (`-n DEV`) averages from `/var/log/sa/sa*`, `/var/log/sysstat/sa*`, or `sar -o` datafiles. It parses `sadf -d` output with portable POSIX `awk`:
 
 ```bash
 #!/usr/bin/env bash
@@ -224,9 +226,9 @@ done
 } > "${OUT_FILE}"
 ```
 
-### 2. Linux `/proc` Cumulative Snapshotter (`record_type = cumulative`)
+### 2. Linux `/proc` cumulative snapshotter (`record_type = cumulative`)
 
-When `sysstat` is unavailable, append periodic `/proc` snapshots from `cron` or `systemd` using `cpu_busy_seconds` (`USER_HZ` ticks converted to seconds via `getconf CLK_TCK`):
+When `sysstat` is unavailable, append periodic `/proc` snapshots from `cron` or `systemd` using `cpu_busy_seconds` (`USER_HZ` ticks converted to seconds via `getconf CLK_TCK`). Computing host CPU % from `cpu_busy_seconds` requires `logical_cpu_count` from a paired database collection:
 
 ```bash
 #!/usr/bin/env bash
@@ -263,7 +265,7 @@ awk -v host="${HOST_NAME}" -v ts="${TS_UTC}" -v hz="${CLK_TCK}" '
 ' /proc/stat /proc/meminfo /proc/net/dev /proc/diskstats >> "${OUT_FILE}"
 ```
 
-### 3. Prometheus / Thanos / VictoriaMetrics (`query_range`)
+### 3. Prometheus, Thanos, and VictoriaMetrics (`query_range`)
 
 Query `node_exporter` 5-minute rates over 30 days and format as `host_perf_metrics.csv` (`record_type` omitted, defaulting to `average`):
 
@@ -285,11 +287,11 @@ curl -fsSG "${PROM_URL}/api/v1/query_range" \
 ' > host_perf_metrics.csv
 ```
 
-### 4. Datadog, Dynatrace, VMware vCenter & Monitoring Warehouses
+### 4. Datadog, Dynatrace, VMware vCenter, and monitoring warehouses
 
-- **Datadog (`/api/v1/query`)**: Export `system.cpu.user + system.cpu.system` (`cpu_utilization`, `0..100`), `system.mem.used` (`memory_used`, bytes), `system.io.r_s` / `system.io.w_s` (`disk_read_operations` / `disk_write_operations`), and `system.io.rb_s` / `system.io.wb_s` (`disk_read_bytes` / `disk_write_bytes`) grouped `by {host}` at 300-second rollup intervals.
-- **Dynatrace (`/api/v2/metrics/query`)**: Export `builtin:host.cpu.usage` (`cpu_utilization`), `builtin:host.mem.usage` (`memory_utilization`), `builtin:host.disk.bytesRead` / `bytesWritten` (per-second rates), and `builtin:host.disk.readOps` / `writeOps` with resolution `5m`, mapping the resolved host entity name to `machine_name`.
-- **VMware vCenter (`Get-Stat`)**: Export `cpu.usage.average` (`cpu_utilization`), `mem.usage.average` (`memory_utilization`), `disk.usage.average` (multiply KB/s by `1024` for `disk_bytes`), and `net.usage.average` (multiply KB/s by `1024` for `network_bytes_transferred`) using `(Get-VM ...).Guest.HostName` as `machine_name`.
+- **Datadog (`/api/v1/query`)**: Export `system.cpu.user + system.cpu.system` (`cpu_utilization`, `0..100`) and `system.mem.used` (`memory_used`, bytes) grouped `by {host}` at 300-second rollups. Also export `system.io.r_s` / `system.io.w_s` (`disk_read_operations` / `disk_write_operations`) and `system.io.rb_s` / `system.io.wb_s` (`disk_read_bytes` / `disk_write_bytes`).
+- **Dynatrace (`/api/v2/metrics/query`)**: Export `builtin:host.cpu.usage` (`cpu_utilization`) and `builtin:host.mem.usage` (`memory_utilization`) at `5m` resolution. Also export `builtin:host.disk.bytesRead` / `bytesWritten` (per-second rates) and `builtin:host.disk.readOps` / `writeOps`, mapping the resolved host entity name to `machine_name`.
+- **VMware vCenter (`Get-Stat`)**: Export `cpu.usage.average` (`cpu_utilization`) and `mem.usage.average` (`memory_utilization`) using `(Get-VM ...).Guest.HostName` as `machine_name`. Multiply KB/s by `1024` for `disk.usage.average` (`disk_bytes`) and `net.usage.average` (`network_bytes_transferred`).
 - **SQL / Data Warehouse Export**:
   ```sql
   SELECT

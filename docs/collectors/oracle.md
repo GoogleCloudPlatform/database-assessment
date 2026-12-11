@@ -1,6 +1,6 @@
 # Oracle Collector
 
-The DMA Oracle collector provides standalone offline collection scripts (`collect-data.sh` on Linux, AIX, Solaris, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+) for Oracle Database `9i` through `23ai`.
+The DMA Oracle collector provides standalone offline scripts (`collect-data.sh` on Linux, AIX, Solaris, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+) for Oracle Database 9i through 23ai.
 
 ## Download
 
@@ -12,35 +12,35 @@ The same archives are mirrored on [GitHub Releases](https://github.com/GoogleClo
 
 ## Overview
 
-The Oracle collector writes pipe-delimited (`|`) `dma__oracle_*.csv` files and `dma_manifest.json`. It captures `CDB$ROOT` and PDB topology, schema objects, PL/SQL construct counts (`source_details`), tablespace and segment storage (including Exadata HCC and Database In-Memory), Exadata cell offload metrics, workload history (AWR, Statspack, ASH, or live `GV$` views), and OS or cloud telemetry.
+The Oracle collector writes pipe-delimited (`|`) `dma__oracle_*.csv` files and `dma_manifest.json`. It captures `CDB$ROOT` and PDB topology, schema objects, PL/SQL construct counts (`source_details`), and tablespace and segment storage. It also gathers Exadata HCC, Database In-Memory, Exadata cell offload metrics, workload history, and OS or cloud telemetry.
 
 | Feature | Specification |
 | :--- | :--- |
 | **Supported Versions** | Oracle Database 9i (9.2) through 23ai (23.0), SE/EE, Single-Instance, RAC, CDB/PDB, and Exadata |
-| **Managed & Multicloud Platforms** | OCI Base Database, OCI Autonomous Database, OCI Exadata & Exascale, Oracle Database@AWS, Oracle Database@Azure, Oracle AI Database@Google Cloud, Amazon RDS for Oracle, and self-managed VMs |
+| **Managed & Multicloud Platforms** | OCI Base Database, OCI Autonomous Database, OCI Exadata & Exascale, Oracle Database@AWS, Oracle Database@Azure, Oracle Database@Google Cloud, Amazon RDS for Oracle, and self-managed VMs |
 | **Script Platforms** | Linux / AIX / Solaris / macOS (`collect-data.sh`), Windows PowerShell 5.1+ (`collect-data.ps1`) |
-| **Client & Auth Modes** | `sqlplus` (direct, OS-authenticated `--sysdba`, or Oracle Wallet `--wallet-path <DIR>` / `--tns-admin <DIR>`) or Oracle Enterprise Manager (`--connect-mode emcli`) |
-| **Host & Cloud Telemetry** | Cloud metrics enabled by default (`--cloud-metrics auto`, 30-day lookback; `--cloud-metrics off` disables — {doc}`../telemetry/cloud_metrics`), local/SSH/OEM OS ring-buffer history (`host_history`), live host counters, and optional {doc}`../telemetry/host_perf_metrics_csv` |
+| **Client & Auth Modes** | `sqlplus` with password, OS auth (`--sysdba` in Bash; `-User / -Sysdba` in PowerShell), Oracle Wallet (`--wallet` + `--tns-admin` in Bash; `-WalletPath` or `-TnsAdmin` with `-ConnectString` or `-TnsAlias` in PowerShell), or OEM (`--connect-mode emcli`) |
+| **Host & Cloud Telemetry** | Cloud metrics enabled by default (`--cloud-metrics auto`, 30-day lookback; `--cloud-metrics off` disables — {doc}`../telemetry/cloud_metrics`), OS ring-buffer history (`host_history`, Bash only via local, Linux/AIX `--vm-user` SSH, or `emcli`), live host counters (`-VmUser` and `-HostSpecCim` for remote specs in PowerShell), and optional {doc}`../telemetry/host_perf_metrics_csv` |
 
-## Connection Scope: CDB Root vs. Single PDB vs. Non-CDB
+## Connection scope
 
 Choose the connection target that matches your Oracle architecture and DBA access policy:
 
-- **Multitenant CDB (`CDB$ROOT`, recommended default)**: Connect to the CDB root service (for example, `--database ORCL`) as a common user (`C##DMA_COLLECTOR`) granted `CONTAINER=ALL` and `CONTAINER_DATA=ALL`. A single pass captures `CDB$ROOT`, all open PDBs, host and CDB `OSSTAT`, full CDB and per-PDB AWR (`DBA_HIST_CON_*` and `DBA_HIST_RSRC_PDB_METRIC`), and optional Oracle Estate Explorer (OEE) data.
-- **Direct Single-PDB Connection**: Supported when DBAs restrict `CDB$ROOT` access or on managed PDB-only platforms such as OCI Autonomous Database and Amazon RDS for Oracle. Connect directly to the PDB service (for example, `--database ORCLPDB1`) with a local user (`DMA_COLLECTOR`).
-- **Non-CDB (9i–19c)**: Connect directly to the database service with a standard local user (`DMA_COLLECTOR`).
+- **Multitenant CDB (`CDB$ROOT`, recommended)**: Connect to the CDB root service (for example, `--database ORCL`) as a common user (`C##DMA_COLLECTOR`) granted `CONTAINER=ALL` and `CONTAINER_DATA=ALL`. A single pass captures `CDB$ROOT`, all open PDBs, host and CDB `OSSTAT`, and CDB plus per-PDB AWR (`DBA_HIST_CON_*` and `DBA_HIST_RSRC_PDB_METRIC`). Oracle Estate Explorer (`oee/`) is opt-in and Linux-only via `collect-data.sh` (`--collect-oee Y --stats-src awr --accept-diagnostics-license`) after passing `--oee Y` during user setup.
+- **Direct single-PDB**: Use this when DBAs restrict `CDB$ROOT` access or on managed PDB-only platforms such as OCI Autonomous Database and Amazon RDS for Oracle. Connect directly to the PDB service (for example, `--database ORCLPDB1`) with a local user (`DMA_COLLECTOR`).
+- **Non-CDB (9i–19c)**: Connect directly to the database service with a local user (`DMA_COLLECTOR`). Non-CDB instances from 10g through 19c can use `--stats-src awr --accept-diagnostics-license`, `--stats-src statspack`, or `--stats-src none`.
 
 :::{warning}
-Oracle disables PDB-level AWR autoflush by default (`AWR_PDB_AUTOFLUSH_ENABLED = FALSE`). Running `--stats-src awr` against a direct single-PDB connection returns zero AWR snapshots unless PDB AWR is explicitly enabled. When AWR snapshots are absent, the collector falls back to live `GV$SYSSTAT` counters; pair direct PDB collections with `--cloud-metrics auto` or {doc}`../telemetry/host_perf_metrics_csv` for historical utilization.
+PDBs default to `AWR_PDB_AUTOFLUSH_ENABLED = FALSE`, while Non-CDB instances are unaffected. Running `--stats-src awr` against a single PDB returns zero AWR snapshots unless PDB AWR is enabled. When snapshots are missing, the collector falls back to live `GV$` views. Pair single-PDB runs with `--cloud-metrics auto` or {doc}`../telemetry/host_perf_metrics_csv` for historical utilization.
 :::
 
-## Least-Privilege Read-Only User Setup
+## Read-only user setup
 
-Use the packaged provisioning wrapper (`./create-user.sh` on Linux/UNIX/macOS or `.\create-user.ps1` on Windows) or run `grants/create_collection_user.sql` directly. Both provision a read-only account with `CREATE SESSION`, `SELECT_CATALOG_ROLE`, and explicit `GRANT SELECT` statements on required dictionary views without requiring `SELECT ANY DICTIONARY`. Validate privileges before collection with `grants/precheck.sql` or `--precheck` (see `REQUIRED_PRIVILEGES.md` inside the archive).
+Run the packaged `./create-user.sh` or `.\create-user.ps1` wrapper, or execute `grants/create_collection_user.sql` directly. Both provision a read-only account with `CREATE SESSION`, `SELECT_CATALOG_ROLE`, and explicit `GRANT SELECT` statements without requiring `SELECT ANY DICTIONARY`. Validate privileges with `--precheck` or `grants/precheck.sql` (`--precheck` runs environment-filtered probes). Remove the account later with `./drop-user.sh`, `.\drop-user.ps1`, or `grants/drop_collection_user.sql`. See `REQUIRED_PRIVILEGES.md` inside the archive for details.
 
 ::::{tab-set}
 
-:::{tab-item} Linux / UNIX / macOS (Bash)
+:::{tab-item} Linux / UNIX
 :sync: linux
 
 ```bash
@@ -55,24 +55,24 @@ Use the packaged provisioning wrapper (`./create-user.sh` on Linux/UNIX/macOS or
 
 :::
 
-:::{tab-item} Windows (PowerShell)
+:::{tab-item} Windows
 :sync: windows
 
 ```powershell
 .\create-user.ps1 `
-  --host ora-prod.example.com `
-  --port 1521 `
-  --database ORCL `
-  --collection-user C##DMA_COLLECTOR `
-  --stats-src awr `
-  --verify
+  -HostName "ora-prod.example.com" `
+  -Port 1521 `
+  -Database "ORCL" `
+  -CollectionUser "C##DMA_COLLECTOR" `
+  -StatsSrc awr `
+  -Verify
 ```
 
 :::
 
 ::::
 
-If your DBA team provisions accounts manually rather than running `./create-user.sh` or `grants/create_collection_user.sql`, start from the base role grants below and apply the explicit `GRANT SELECT` statements listed in `grants/create_collection_user.sql` (`SELECT ANY DICTIONARY` is not required):
+If your DBA team provisions accounts manually, apply the base grants below and add the explicit `GRANT SELECT` statements from `grants/create_collection_user.sql`:
 
 ::::{tab-set}
 
@@ -87,7 +87,7 @@ ALTER USER C##DMA_COLLECTOR SET CONTAINER_DATA=ALL CONTAINER=CURRENT;
 
 :::
 
-:::{tab-item} Single-PDB / Non-CDB
+:::{tab-item} Single-PDB or Non-CDB
 
 ```sql
 CREATE USER DMA_COLLECTOR IDENTIFIED BY "<strong_password>";
@@ -99,13 +99,13 @@ GRANT CREATE SESSION, SELECT_CATALOG_ROLE TO DMA_COLLECTOR;
 
 ::::
 
-## Running the Collection
+## Run the collector
 
 ### Multitenant CDB (`CDB$ROOT`, recommended)
 
 ::::{tab-set}
 
-:::{tab-item} Linux / UNIX / macOS (Bash)
+:::{tab-item} Linux / UNIX
 :sync: linux
 
 ```bash
@@ -123,39 +123,42 @@ cd dma-oracle
   --mask
 ```
 
-To collect OS ring-buffer history and machine specs from a remote Linux or AIX database host over SSH, pass `--vm-user <os_user>`. When running via Oracle Enterprise Manager (`--connect-mode emcli`), pass `--em-target-name <target_name>`, `--em-target-type <oracle_database|rac_database>`, and `--em-host-cred <named_credential>` to harvest host specs and history via `emcli execute_hostcmd`.
-
 :::
 
-:::{tab-item} Windows (PowerShell)
+:::{tab-item} Windows
 :sync: windows
 
 ```powershell
 Expand-Archive .\dma-collector-oracle-windows.zip -DestinationPath .\dma-oracle
 cd .\dma-oracle
+Unblock-File .\*.ps1, .\*.psm1
 .\collect-data.ps1 `
-  --host ora-prod.example.com `
-  --port 1521 `
-  --database ORCL `
-  --user C##DMA_COLLECTOR `
-  --stats-src awr `
-  --accept-diagnostics-license `
-  --cloud-metrics auto `
-  --cloud-days 30 `
-  --mask
+  -HostName "ora-prod.example.com" `
+  -Port 1521 `
+  -Database "ORCL" `
+  -User "C##DMA_COLLECTOR" `
+  -StatsSrc awr `
+  -AcceptDiagnosticsLicense `
+  -CloudMetrics auto `
+  -CloudDays 30 `
+  -Mask
 ```
 
 :::
 
 ::::
 
-### Direct Single-PDB or Non-CDB
+For remote Linux or AIX hosts, pass `--vm-user <os_user>` (`-VmUser <os_user>` in PowerShell) to gather hardware specs over SSH. Bash (`collect-data.sh`) also collects OS ring-buffer history (`host_history`) over SSH. On Windows, pass `-HostSpecCim` to gather hardware specs from remote Windows hosts over CIM.
 
-When connecting directly to a single PDB (or a non-CDB instance), target that service with a local user. Use `--stats-src none` unless PDB-level AWR autoflush is explicitly enabled on the PDB:
+When running through Oracle Enterprise Manager (`emcli` mode via `--connect-mode emcli`), pass `--em-target-name <target_name>`, `--em-target-type <oracle_database|rac_database|oracle_pdb>`, and `--em-host-cred <named_credential>` (or the PowerShell `-PascalCase` equivalents). Bash uses `emcli execute_hostcmd` to collect host specs and `host_history`.
+
+### Direct single-PDB or Non-CDB
+
+When connecting to a single PDB or a Non-CDB instance, target that service with a local user. On a single PDB, use `--stats-src none` unless PDB AWR autoflush is enabled. On Non-CDB instances (10g–19c), you can pass `--stats-src awr --accept-diagnostics-license` or `--stats-src statspack` instead.
 
 ::::{tab-set}
 
-:::{tab-item} Linux / UNIX / macOS (Bash)
+:::{tab-item} Linux / UNIX
 :sync: linux
 
 ```bash
@@ -172,27 +175,31 @@ When connecting directly to a single PDB (or a non-CDB instance), target that se
 
 :::
 
-:::{tab-item} Windows (PowerShell)
+:::{tab-item} Windows
 :sync: windows
 
 ```powershell
 .\collect-data.ps1 `
-  --host ora-prod.example.com `
-  --port 1521 `
-  --database ORCLPDB1 `
-  --user dma_collector `
-  --stats-src none `
-  --cloud-metrics auto `
-  --cloud-days 30 `
-  --mask
+  -HostName "ora-prod.example.com" `
+  -Port 1521 `
+  -Database "ORCLPDB1" `
+  -User "dma_collector" `
+  -StatsSrc none `
+  -CloudMetrics auto `
+  -CloudDays 30 `
+  -Mask
 ```
 
 :::
 
 ::::
 
-## Diagnostic Pack, `MOUNTED` Standbys & Live `GV$` Fallback
+## Performance sources and standby behavior
 
-- **Performance source & window (`--stats-src`, `--stats-window`)**: `--stats-src` selects `awr`, `statspack`, or `none` (interactive terminals prompt if omitted). Pass `--stats-src awr --accept-diagnostics-license` when Oracle Diagnostics Pack is licensed, with `--stats-window` accepting 1–365 days (default 30). Pass `--stats-src statspack` for `PERFSTAT.STATS$*`, or `--stats-src none` to query live `GV$SYSMETRIC_HISTORY` and `GV$SYSSTAT` without touching Diagnostics Pack views.
-- **`MOUNTED` instance & physical standby support**: When the database is `MOUNTED` (such as a physical standby before open), the collector limits queries to standby-safe views (`V$DATABASE`, `V$INSTANCE`, parameters, archive destinations, Exadata cells, live counters, connections, and host/cloud telemetry). On physical standbys, AWR queries scope to the local node and Statspack collection is skipped.
-- **De-identification (`--mask` / `-Mask`)**: Pseudonymizes object, schema, database, and host identifiers before packaging while keeping system schemas (`SYS`, `SYSTEM`) readable.
+- **Performance source (`--stats-src`, `-StatsSrc`)**: Select `awr`, `statspack`, or `none`. Bash requires `--stats-src` and prompts on an interactive terminal if omitted (`--precheck` defaults to `none`, and `emcli` defaults to `awr`). PowerShell defaults to `none` (`awr` in `emcli` mode).
+- **AWR, Statspack, and live `GV$` views**: Pass `--stats-src awr --accept-diagnostics-license` when Oracle Diagnostics Pack is licensed, with `--stats-window` accepting 1–365 days (default 30). If license confirmation or snapshots are missing, `--stats-src awr` falls back to Statspack and then live counters. Pass `--stats-src statspack` for `PERFSTAT.STATS$*`, or `--stats-src none` for live `GV$SYSSTAT`, `GV$SYSTEM_EVENT`, `GV$OSSTAT`, and `GV$SQL` views.
+- **`MOUNTED` instances and physical standbys**: When an instance is `MOUNTED`, the collector restricts queries to standby-safe views (`V$DATABASE`, `V$INSTANCE`, parameters, archive destinations, Exadata cells, live counters, connections, and host or cloud telemetry). On physical standbys, AWR queries scope to the local node and Statspack collection is skipped.
+
+## De-identification
+
+Pass `--mask` (or `-Mask` in PowerShell) to pseudonymize identifiers before packaging. This masks database, schema, object, table, column, index, routine, tablespace, user/role, path, host, IP, MAC, and DB-link identifiers. Built-in Oracle system schemas such as `SYS`, `SYSTEM`, `XDB`, and `MDSYS` stay readable.

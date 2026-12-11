@@ -11,7 +11,7 @@ Each published GitHub Release attaches 19 files:
 - `NOTICE`
 - `SHA256SUMS` (18 checksum lines covering the 16 ZIPs, `LICENSE`, and `NOTICE`)
 
-Server artifacts (wheels, onefile binaries, container images, deploy kits, third-party source bundles, SBOMs, and release notes files) are never published. The release body is always rendered from the fixed template in `tools/publish_dma_collectors.py` and staged as `EXIT_GATE_CHANGELOG`, which OSS Exit Gate uses as the release description without attaching it as a file.
+Server artifacts (wheels, onefile binaries, container images, deploy kits, third-party source bundles, SBOMs, notice files, and changelogs) are never published. The release body comes from the fixed template in `tools/publish_dma_collectors.py` and is staged as `EXIT_GATE_CHANGELOG`. OSS Exit Gate uses that file as the release description without attaching it.
 
 ## Workflow inputs
 
@@ -27,11 +27,17 @@ Start `.github/workflows/release.yaml` manually (`workflow_dispatch`) with these
 
 Start the `release` workflow with `dma_version` and leave `dry_run` checked (`true`).
 
-The `stage` job verifies that `dma_version` is three dot-separated numbers and that tag `v<dma_version>` does not already exist, downloads and checks the 18 allowlisted files from `dl.google.com`, verifies every ZIP archive (`VERSION.txt` and `LICENSE`), writes `SHA256SUMS` and `EXIT_GATE_CHANGELOG`, runs `sha256sum --check --strict`, posts the staged file list to the job summary, and uploads the `staged-release` workflow artifact (7-day retention). The `publish` job is skipped.
+The `stage` job runs these checks and skips `publish`:
+
+1. Verifies `dma_version` is three dot-separated numbers and tag `v<dma_version>` does not exist.
+2. Downloads the 18 allowlisted files from `dl.google.com` and checks their SHA-256 digests against upstream `SHA256SUMS`.
+3. Verifies every ZIP archive is readable and contains `LICENSE` and `VERSION.txt` matching `version=<dma_version>`.
+4. Writes `SHA256SUMS` and `EXIT_GATE_CHANGELOG`, then runs `sha256sum --check --strict SHA256SUMS`.
+5. Posts the staged file list to the job summary and uploads the `staged-release` artifact with 7-day retention.
 
 ## Publish
 
-Run the `release` workflow from `main` with `dry_run` unchecked (`false`). After `stage` succeeds and uploads both `staged-release` and `publishing-manifest`, the `publish` job runs in four steps:
+Run the `release` workflow from `main` with `dry_run` unchecked (`false`). After `stage` uploads `staged-release` and `publishing-manifest`, `publish` downloads both artifacts, checks file counts, and hands off the release:
 
 1. Sign in with workload identity federation (`id-token: write`).
 2. Delete any existing version `${DMA_VERSION}` of package `${AR_PACKAGE}` in Artifact Registry.

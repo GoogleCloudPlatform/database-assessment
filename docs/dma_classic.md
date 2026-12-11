@@ -24,7 +24,7 @@ sha256sum --check SHA256SUMS
 
 ## Source
 
-The source for DMA Classic `4.3.49` is preserved at tag [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) in this repository.
+The source for DMA Classic `4.3.49` is at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag in this repository.
 
 ## Moving to DMA
 

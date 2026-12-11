@@ -1,10 +1,12 @@
 # DMA Collectors
 
-Standalone DMA collectors gather structural database metadata, configuration parameters, code-feature counts, and workload metrics across eight engines on Linux and Windows into a single ZIP archive (`dma_manifest.json` plus pipe-delimited CSV files). Collectors never export table rows, customer document values, or raw SQL literals.
+Standalone DMA collectors gather database metadata, configuration settings, code-feature counts, and workload metrics across eight engines. Run them on Linux, UNIX, macOS, or Windows to create a single `.zip` (or `.tar.gz`) archive with `dma_manifest.json` and pipe-delimited CSV files.
+
+Collectors never export table rows, customer document values, or stored procedure bodies. Pass `--mask` to scrub string literals and comments from exported constraint and partition expressions.
 
 ## Supported engines
 
-Select an engine for setup prerequisites, least-privilege grants, CLI flags, and de-identification options:
+Select an engine for prerequisites, read-only grants, CLI flags, and masking options. The `-linux.zip` archives run on Linux, UNIX, and macOS.
 
 | Engine | Linux | Windows |
 | :--- | :--- | :--- |
@@ -64,26 +66,28 @@ Compare the output hash with the matching entry in `SHA256SUMS`.
 
 Each collector ZIP contains:
 
-- `LICENSE` — Apache 2.0 license text
-- `VERSION.txt` — collector release version
+- `LICENSE` — Apache 2.0 license text (`NOTICE` and `oee/` are also included in `dma-collector-oracle-linux.zip`)
+- `VERSION.txt` — collector release version and build commit
 - `README.txt` — quick-start usage notes
 - `REQUIRED_PRIVILEGES.md` — minimum read-only permissions for the engine
-- `sql/`, `grants/`, and `precheck/` — query, user-provisioning, and validation scripts
-- Operating-system entry scripts (`collect-data.sh` on Linux/UNIX/macOS or `collect-data.ps1` on Windows PowerShell 5.1+)
+- `sql/` — compiled engine queries (or `mongosh` scripts for MongoDB) and `sql/manifest.csv`
+- `grants/` — manual user setup, cleanup, and precheck scripts
+- `precheck/` — `precheck_manifest.csv` probe index used by `--precheck`
+- Root scripts — `collect-data`, `create-user`, `drop-user`, `dma_batch_run`, `hosts.example.csv`, and offline masking scripts (`.sh` on Linux/UNIX/macOS or `.ps1` on Windows PowerShell 5.1+)
 
 ## Telemetry and de-identification
 
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} Cloud Provider Metrics
+:::{grid-item-card} Cloud provider metrics
 :link: telemetry/cloud_metrics
 :link-type: doc
 
-Automatically resolve cloud VM and managed-instance hardware specs and pull up to 30 days of 5-minute metrics (`--cloud-metrics auto`) from AWS, Azure, Google Cloud, OCI, or MongoDB Atlas.
+Resolve cloud VM and managed-instance hardware specs and pull up to 30 days of metrics (`--cloud-metrics auto`) from AWS, Azure, Google Cloud, OCI, MongoDB Atlas, or Prometheus.
 :::
 
-:::{grid-item-card} Custom Host Performance CSV
+:::{grid-item-card} Custom host performance CSV
 :link: telemetry/host_perf_metrics_csv
 :link-type: doc
 
@@ -92,15 +96,15 @@ Supply historical CPU, memory, disk, network, or database rate metrics from Prom
 
 ::::
 
-Pass `--mask` (`-Mask` in PowerShell) to apply consistent client-side HMAC-SHA256 pseudonymization to database, schema, table, column, index, routine, and host identifiers before packaging while keeping system schemas readable.
+Pass `--mask` (`-Mask` in PowerShell) to pseudonymize database, schema, table, column, index, routine, user, host, and network identifiers with client-side HMAC-SHA256 before packaging. System schemas stay readable, SQL string literals are redacted, and the token map is written outside the archive.
 
 ## Next steps
 
 1. Unzip the downloaded archive into a working folder.
-2. Review `REQUIRED_PRIVILEGES.md` and the per-engine guide in the left navigation before creating the read-only collection user.
-3. Run the bundled `collect-data.sh` or `collect-data.ps1` script following `README.txt`.
+2. Review `REQUIRED_PRIVILEGES.md` and the per-engine guide before creating the read-only collection user.
+3. Run `collect-data.sh` or `collect-data.ps1` following `README.txt`.
 
-Looking for the final DMA Classic `4.3.49` archives (SQL Server, MySQL, and PostgreSQL)? See [DMA Classic](dma_classic.md).
+For the final DMA Classic `4.3.49` archives (SQL Server, MySQL, and PostgreSQL), see [DMA Classic](dma_classic.md).
 
 ```{toctree}
 :hidden:

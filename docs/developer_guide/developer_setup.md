@@ -1,58 +1,46 @@
-# Developer Setup
+# Developer setup
 
-To begin local development, clone the [GoogleCloudPlatform/database-assessment](https://github.com/GoogleCloudPlatform/database-assessment) repository and follow the setup instructions below. All commands should be executed from the project root directory.
+Clone [GoogleCloudPlatform/database-assessment](https://github.com/GoogleCloudPlatform/database-assessment) and run all commands from the repository root.
 
 ## Prerequisites
 
-- **Python 3.10+** (UV will manage Python versions for you)
-- **Git** for version control
-- **UV** package manager (installed automatically via `make install-uv`)
+- **Python 3.14+** (`uv` downloads and manages Python `3.14` for you)
+- **Git**
+- **`uv`** package manager (installed via `make install-uv`)
 
-## Quick Start
+## Quick start
 
-### 1. Install UV (if not already installed)
+### 1. Install `uv`
 
 ```bash
 make install-uv
 ```
 
-This installs the latest version of [UV](https://github.com/astral-sh/uv), a fast Python package and environment manager.
+This installs [uv](https://github.com/astral-sh/uv) to manage Python versions and virtual environments.
 
-### 2. Set up Development Environment
+### 2. Create the local environment
 
 ```bash
 make install
 ```
 
-This command will:
-- Pin Python to version 3.12
-- Create a virtual environment at `.venv/`
-- Install all development dependencies (`lint`, `test`, and `docs` groups) via `uv sync --dev`
-- Install pre-commit hooks for code quality checks
+This command deletes any existing `.venv/`, pins Python `3.14`, creates a fresh `.venv/`, and installs the `lint`, `test`, and `docs` dependency groups with `uv sync --dev`.
 
-### 3. Activate the Virtual Environment (Optional)
+To install Git pre-commit hooks for local commits as well, run:
 
-The `make` commands use `uv run` automatically, but if you want to work directly in the shell:
+```bash
+uv run pre-commit install
+```
+
+### 3. Activate the virtual environment (optional)
+
+All `make` targets use `uv run` automatically. To activate `.venv/` in your shell directly:
 
 ```bash
 source .venv/bin/activate
 ```
 
-## Development Workflow
-
-### Update Dependencies
-
-To upgrade all dependencies to their latest versions:
-
-```bash
-make upgrade
-```
-
-This updates `uv.lock` and refreshes pre-commit hooks.
-
-## Verify Installation
-
-Test that everything is set up correctly:
+## Verify setup
 
 ```bash
 # Run unit tests
@@ -61,60 +49,55 @@ make test-unit
 # Run linting
 make lint
 
-# Stage a release locally (needs network access)
+# Build HTML docs
+make docs-build
+
+# Stage a release locally (requires network access)
 make stage-collectors version=2.0.0
 ```
 
-## IDE Setup
+## Update dependencies
 
-### VS Code
+```bash
+make upgrade
+```
 
-The project includes `.vscode/settings.json` with recommended Python settings. UV's virtual environment at `.venv/` should be auto-detected.
+This refreshes `uv.lock` and updates pre-commit hook versions.
 
-### PyCharm
+## Editor setup
 
-1. Go to **Settings → Project → Python Interpreter**
-2. Add a new interpreter pointing to `.venv/bin/python`
-3. Enable pytest as the default test runner
+The repository includes `.vscode/settings.json` configured for `ruff` and `pytest` with `.venv/`. In PyCharm, point the project interpreter to `.venv/bin/python` and select `pytest` as the test runner.
 
 ## Troubleshooting
 
-### UV Not Found
+### `uv` not found
 
-If `uv` command is not found after `make install-uv`, add it to your PATH:
-
-```bash
-# Add to ~/.bashrc or ~/.zshrc
-export PATH="$HOME/.cargo/bin:$PATH"
-```
-
-Then reload your shell:
+If `uv` is not on your `PATH` after `make install-uv`, add `~/.local/bin` and reload your shell:
 
 ```bash
-source ~/.bashrc  # or ~/.zshrc
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
-### Pre-commit Hook Failures
+### Pre-commit failures
 
-If pre-commit hooks fail, fix the issues and re-run:
+Fix reported lint issues and re-run:
 
 ```bash
 uv run pre-commit run --all-files
 ```
 
-### Dependency Conflicts
+### Dependency conflicts
 
-If you encounter dependency resolution issues:
+Reset the virtual environment and reinstall:
 
 ```bash
-# Clean and reinstall
 make destroy
 make install
 ```
 
-## Next Steps
+## Next steps
 
-- Read [Commands](commands.md) for available development commands
-- Read [Workflows](workflows.md) for CI/CD information
-- Read [Releases](releases.md) for release process
-- See [Contributing](../contributing.md) for contribution guidelines
+- [Development commands](commands.md)
+- [GitHub Actions workflows](workflows.md)
+- [Releases](releases.md)
+- [How to contribute](../contributing.md)

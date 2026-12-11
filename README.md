@@ -31,8 +31,8 @@ Unzip the downloaded archive, review the bundled `REQUIRED_PRIVILEGES.md` and pe
 
 ## DMA Classic
 
-DMA Classic `4.3.49` is the last DMA Classic build, for SQL Server, MySQL, and PostgreSQL. See the [DMA Classic download locations](https://googlecloudplatform.github.io/database-assessment/dma_classic.html) for direct archive links and checksums; its source is kept at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag.
+DMA Classic `4.3.49` is the last DMA Classic build, for SQL Server, MySQL, and PostgreSQL. See the [DMA Classic download page](https://googlecloudplatform.github.io/database-assessment/dma_classic.html) for archive links and checksums. Its source is at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag.
 
 ## Documentation
 
-For per-engine setup, privileges, cloud metrics, custom host performance CSV, and release documentation, see the [official documentation](https://googlecloudplatform.github.io/database-assessment/).
+For per-engine setup, privileges, cloud metrics, custom host performance CSV, and release documentation, see the [DMA Collectors documentation](https://googlecloudplatform.github.io/database-assessment/).
