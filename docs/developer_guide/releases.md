@@ -11,7 +11,7 @@ Each published GitHub Release attaches 19 files:
 - `NOTICE`
 - `SHA256SUMS` (18 checksum lines covering the 16 ZIPs, `LICENSE`, and `NOTICE`)
 
-Server artifacts (wheels, onefile binaries, container images, deploy kits, third-party source bundles, SBOMs, notice files, and changelogs) are never published. The release body comes from the fixed template in `tools/publish_dma_collectors.py` and is staged as `EXIT_GATE_CHANGELOG`. OSS Exit Gate uses that file as the release description without attaching it.
+Server artifacts (wheels, onefile binaries, container images, deploy kits, third-party source bundles, SBOMs, `THIRD_PARTY_NOTICES.txt`, and `CHANGELOG.md`) are never published. The release body comes from the fixed template in `tools/publish_dma_collectors.py` and is staged as `EXIT_GATE_CHANGELOG`. OSS Exit Gate uses that file as the release description without attaching it.
 
 ## Workflow inputs
 
