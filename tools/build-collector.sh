@@ -37,33 +37,6 @@ COLLECTOR_ROOT="${BUILD_ROOT}/collector"
 
 rm -rf "${COLLECTOR_ROOT}"
 
-echo "=> Building Assessment Data Collection Scripts for Oracle version ${VERSION}..."
-mkdir -p "${COLLECTOR_ROOT}/oracle/sql/extracts/awr"
-mkdir -p "${COLLECTOR_ROOT}/oracle/sql/extracts/statspack"
-mkdir -p "${COLLECTOR_ROOT}/oracle/sql/setup"
-mkdir -p "${COLLECTOR_ROOT}/oracle/oee"
-cp "${ROOT_DIR}/scripts/collector/oracle/sql/"*.sql "${COLLECTOR_ROOT}/oracle/sql"
-cp "${ROOT_DIR}/scripts/collector/oracle/sql/extracts/"*.sql "${COLLECTOR_ROOT}/oracle/sql/extracts"
-cp "${ROOT_DIR}/scripts/collector/oracle/sql/extracts/awr/"*.sql "${COLLECTOR_ROOT}/oracle/sql/extracts/awr"
-cp "${ROOT_DIR}/scripts/collector/oracle/sql/extracts/statspack/"*.sql "${COLLECTOR_ROOT}/oracle/sql/extracts/statspack"
-cp "${ROOT_DIR}/scripts/collector/oracle/sql/setup/"*.sql "${COLLECTOR_ROOT}/oracle/sql/setup"
-cp "${ROOT_DIR}/scripts/collector/oracle/collect-data.sh" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/README.txt" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/dma_batch_run.sh" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/dma_make_user.sh" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/dma_oee.sh" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/dma_precheck.sh" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/dma_print_pass_fail.sh" "${COLLECTOR_ROOT}/oracle/"
-cp "${ROOT_DIR}/scripts/collector/oracle/dma_db_list.csv" "${COLLECTOR_ROOT}/oracle/"
-if [ -d "${ROOT_DIR}/scripts/collector/oracle/oee" ]; then
-  cp -r "${ROOT_DIR}/scripts/collector/oracle/oee/"* "${COLLECTOR_ROOT}/oracle/oee/"
-fi
-mkdir -p "${COLLECTOR_ROOT}/oracle/masker"
-cp "${ROOT_DIR}/scripts/masker/dma-collection-masker" "${COLLECTOR_ROOT}/oracle/masker/dma-collection-masker"
-chmod +x "${COLLECTOR_ROOT}/oracle/masker/dma-collection-masker"
-cp "${ROOT_DIR}/LICENSE" "${COLLECTOR_ROOT}/oracle/"
-echo "Database Migration Assessment Collector version ${VERSION} (${COMMIT_SHA})" > "${COLLECTOR_ROOT}/oracle/VERSION.txt"
-
 echo "=> Building Assessment Data Collection Scripts for Microsoft SQL Server version ${VERSION}..."
 mkdir -p "${COLLECTOR_ROOT}/sqlserver/sql/"
 mkdir -p "${COLLECTOR_ROOT}/sqlserver/masker"
@@ -121,12 +94,6 @@ rm -f "${BUILD_ROOT}/${COLLECTOR_PACKAGE}"*.zip
 rm -f "${BUILD_ROOT}/dma-collection-masker"
 cp "${ROOT_DIR}/scripts/masker/dma-collection-masker" "${BUILD_ROOT}/dma-collection-masker"
 chmod +x "${BUILD_ROOT}/dma-collection-masker"
-
-echo "=> Packaging Database Migration Assessment Collector for Oracle..."
-(
-  cd "${COLLECTOR_ROOT}/oracle"
-  zip -r "${BUILD_ROOT}/${COLLECTOR_PACKAGE}-oracle.zip" .
-)
 
 echo "=> Packaging Database Migration Assessment Collector for Microsoft SQL Server..."
 (

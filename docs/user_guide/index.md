@@ -9,7 +9,7 @@ Welcome to the Database Migration Assessment Collector User Guide.
 :link: shell_scripts/index
 :link-type: doc
 
-Learn how to run the database collection and masking scripts for Oracle, SQL Server, PostgreSQL, and MySQL.
+Learn how to run the database collection and masking scripts for SQL Server, PostgreSQL, and MySQL.
 :::
 ::::
 

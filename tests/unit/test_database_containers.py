@@ -25,8 +25,6 @@ from tools.lib.container import ContainerRuntime
 from tools.lib.database import ContainerAlreadyRunningError, ContainerStartError
 from tools.mysql.database import DatabaseConfig as MySQLDatabaseConfig
 from tools.mysql.database import MySQLDatabase
-from tools.oracle.database import DatabaseConfig as OracleDatabaseConfig
-from tools.oracle.database import OracleDatabase
 from tools.postgres.database import DatabaseConfig as PostgresDatabaseConfig
 from tools.postgres.database import PostgreSQLDatabase
 from tools.sqlserver.database import DatabaseConfig as SQLServerDatabaseConfig
@@ -35,7 +33,6 @@ from tools.sqlserver.database import SQLServerDatabase
 
 def test_slugify_strips_registry_prefix_and_normalizes() -> None:
     assert slugify("postgres:17") == "postgres-17"
-    assert slugify("gvenzl/oracle-free:23-slim-faststart") == "oracle-free-23-slim-faststart"
     assert slugify("mcr.microsoft.com/mssql/server:2022-latest") == "server-2022-latest"
 
 
@@ -56,18 +53,13 @@ def test_postgres_build_run_args_binds_loopback_and_healthcheck() -> None:
     assert run_args[-2:] == ["-c", "wal_level=logical"]
 
 
-def test_mysql_oracle_and_sqlserver_build_run_args() -> None:
+def test_mysql_and_sqlserver_build_run_args() -> None:
     runtime = MagicMock(spec=ContainerRuntime)
 
     mysql_db = MySQLDatabase(runtime, MySQLDatabaseConfig(host_port=13306))
     mysql_args = mysql_db._build_run_args()
     assert "127.0.0.1:13306:3306" in mysql_args
     assert "mysqladmin ping -h 127.0.0.1 --protocol=TCP" in mysql_args
-
-    oracle_db = OracleDatabase(runtime, OracleDatabaseConfig())
-    oracle_args = oracle_db._build_run_args()
-    assert "127.0.0.1::1521" in oracle_args
-    assert "healthcheck.sh" in oracle_args
 
     sqlserver_db = SQLServerDatabase(runtime, SQLServerDatabaseConfig())
     sqlserver_args = sqlserver_db._build_run_args()

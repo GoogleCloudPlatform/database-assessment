@@ -8,7 +8,7 @@
 ## Release (`release.yaml`)
 
 - Triggered when a GitHub Release is created (or manually via `workflow_dispatch`).
-- Builds the Oracle, SQL Server, MySQL, and PostgreSQL collection script `.zip` packages and `dma-collection-masker`, then attaches them to the GitHub Release.
+- Builds the SQL Server, MySQL, and PostgreSQL collection script `.zip` packages and `dma-collection-masker`, then attaches them to the GitHub Release.
 
 ## Build and Publish Docs (`docs.yaml`)
 

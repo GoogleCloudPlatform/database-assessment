@@ -30,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SQLSERVER_DIR = REPO_ROOT / "scripts" / "collector" / "sqlserver"
 SQL_DIR = SQLSERVER_DIR / "sql"
 INSTANCE_REVIEW_PATH = SQLSERVER_DIR / "instanceReview.ps1"
+BUILD_SCRIPT_PATH = REPO_ROOT / "tools" / "build-collector.sh"
 
 ORIGINAL_SQL_FILES: tuple[str, ...] = (
     "addCollectionUserToDatabase.sql",
@@ -214,7 +215,6 @@ def test_sqlserver_collector_zip_contains_all_sql_scripts(
     collector_artifacts: CollectorArtifacts,
 ) -> None:
     assert collector_artifacts.sqlserver_zip.is_file()
-    assert collector_artifacts.oracle_zip.is_file()
     assert (collector_artifacts.dist_dir / "dma-collection-masker").is_file()
 
     with zipfile.ZipFile(collector_artifacts.sqlserver_zip) as zf:
@@ -227,10 +227,6 @@ def test_sqlserver_collector_zip_contains_all_sql_scripts(
         assert f"sql/{filename}" in archive_names
 
     assert "masker/dma-collection-masker" in archive_names
-
-    with zipfile.ZipFile(collector_artifacts.oracle_zip) as oracle_zf:
-        oracle_names = set(oracle_zf.namelist())
-    assert "masker/dma-collection-masker" in oracle_names
 
 
 def test_sql_safety_and_sanitization_guards(instance_review_content: str) -> None:
@@ -472,7 +468,15 @@ def test_version_consistency_across_collector_and_masker_scripts(instance_review
     masker_content = (REPO_ROOT / "scripts" / "masker" / "dma-collection-masker").read_text(encoding="utf-8")
     assert f'__version__ = "{expected_version}"' in masker_content
 
-    for db_engine in ("oracle", "mysql", "postgres"):
-        script_path = REPO_ROOT / "scripts" / "collector" / db_engine / "collect-data.sh"
-        script_content = script_path.read_text(encoding="utf-8")
-        assert f'dma_version="{expected_version}"' in script_content, f"Version mismatch in {script_path}"
+
+def test_build_script_zips_only_supported_engines() -> None:
+    content = BUILD_SCRIPT_PATH.read_text(encoding="utf-8")
+    assert "oracle" not in content.lower()
+
+
+@pytest.mark.parametrize("db_engine", ("mysql", "postgres"))
+def test_collect_data_script_version_matches_project(db_engine: str) -> None:
+    expected_version = _read_project_version()
+    script_path = REPO_ROOT / "scripts" / "collector" / db_engine / "collect-data.sh"
+    script_content = script_path.read_text(encoding="utf-8")
+    assert f'dma_version="{expected_version}"' in script_content, f"Version mismatch in {script_path}"
