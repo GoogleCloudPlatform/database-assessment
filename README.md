@@ -35,4 +35,4 @@ DMA Classic `4.3.49` is the last DMA Classic build, for SQL Server, MySQL, and P
 
 ## Documentation
 
-For per-engine setup, privileges, cloud metrics, custom host performance CSV, and release documentation, see the [DMA Collectors documentation](https://googlecloudplatform.github.io/database-assessment/).
+For per-engine setup, privileges, cloud metrics, and custom host performance CSV documentation, see the [DMA Collectors documentation](https://googlecloudplatform.github.io/database-assessment/).

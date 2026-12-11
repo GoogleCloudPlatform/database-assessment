@@ -132,18 +132,10 @@ telemetry/host_perf_metrics_csv
 
 ```{toctree}
 :hidden:
-:maxdepth: 1
+:maxdepth: 2
 :caption: DMA Classic
 
-dma_classic
-```
-
-```{toctree}
-:hidden:
-:maxdepth: 2
-:caption: Developer Guide
-
-developer_guide/index
-contributing
-code_of_conduct
+dma_classic/sqlserver
+dma_classic/mysql
+dma_classic/postgres
 ```

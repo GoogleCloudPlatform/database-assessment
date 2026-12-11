@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Code of Conduct
 
 ## Our Pledge
