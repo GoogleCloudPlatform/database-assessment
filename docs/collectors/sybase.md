@@ -1,4 +1,4 @@
-# SAP ASE (Sybase) Collector
+# SAP ASE
 
 The DMA SAP Adaptive Server Enterprise (SAP ASE) collector targets **SAP ASE 15.0 through 16.0** (Enterprise, Cluster, Express, and Developer Editions). `collect-data.sh` runs on Linux, AIX, Solaris, and HP-UX, while `collect-data.ps1` runs on Windows PowerShell 5.1+, using SAP Open Client `isql`.
 
@@ -7,8 +7,6 @@ The DMA SAP Adaptive Server Enterprise (SAP ASE) collector targets **SAP ASE 15.
 - **Linux / UNIX (AIX, Solaris, HP-UX)**: [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip)
 - **Windows**: [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
-
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
 ## Overview
 

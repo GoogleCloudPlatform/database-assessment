@@ -13,13 +13,13 @@ Select an engine for prerequisites, read-only grants, CLI flags, and masking opt
 | [Databricks](collectors/databricks.md) | [dma-collector-databricks-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-linux.zip) | [dma-collector-databricks-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-windows.zip) |
 | [IBM Db2](collectors/db2.md) | [dma-collector-db2-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-linux.zip) | [dma-collector-db2-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-windows.zip) |
 | [MongoDB](collectors/mongodb.md) | [dma-collector-mongodb-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-linux.zip) | [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip) |
-| [Microsoft SQL Server](collectors/mssql.md) | [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip) | [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip) |
-| [MySQL and MariaDB](collectors/mysql.md) | [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip) | [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip) |
+| [SQL Server](collectors/mssql.md) | [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip) | [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip) |
+| [MySQL & MariaDB](collectors/mysql.md) | [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip) | [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip) |
 | [Oracle](collectors/oracle.md) | [dma-collector-oracle-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-linux.zip) | [dma-collector-oracle-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-windows.zip) |
 | [PostgreSQL](collectors/postgres.md) | [dma-collector-postgres-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-linux.zip) | [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip) |
 | [SAP ASE](collectors/sybase.md) | [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip) | [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip) |
 
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest). To pin a specific version instead of `latest`, replace `latest` with a release version such as `2.0.0`:
+To pin a specific version instead of `latest`, replace `latest` with a release version such as `2.0.0`:
 
 ```text
 https://dl.google.com/database-migration-accelerator/releases/2.0.0/dma-collector-postgres-linux.zip
@@ -80,14 +80,14 @@ Each collector ZIP contains:
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} Cloud provider metrics
+:::{grid-item-card} Machine & Cloud Provider Metrics
 :link: telemetry/cloud_metrics
 :link-type: doc
 
 Resolve cloud VM and managed-instance hardware specs and pull up to 30 days of metrics (`--cloud-metrics auto`) from AWS, Azure, Google Cloud, OCI, MongoDB Atlas, or Prometheus.
 :::
 
-:::{grid-item-card} Custom host performance CSV
+:::{grid-item-card} Custom Performance Format
 :link: telemetry/host_perf_metrics_csv
 :link-type: doc
 
@@ -103,8 +103,6 @@ Pass `--mask` (`-Mask` in PowerShell) to pseudonymize database, schema, table, c
 1. Unzip the downloaded archive into a working folder.
 2. Review `REQUIRED_PRIVILEGES.md` and the per-engine guide before creating the read-only collection user.
 3. Run `collect-data.sh` or `collect-data.ps1` following `README.txt`.
-
-For the final DMA Classic `4.3.49` archives (SQL Server, MySQL, and PostgreSQL), see [DMA Classic](dma_classic.md).
 
 ```{toctree}
 :hidden:
@@ -132,18 +130,10 @@ telemetry/host_perf_metrics_csv
 
 ```{toctree}
 :hidden:
-:maxdepth: 1
+:maxdepth: 2
 :caption: DMA Classic
 
-dma_classic
-```
-
-```{toctree}
-:hidden:
-:maxdepth: 2
-:caption: Developer Guide
-
-developer_guide/index
-contributing
-code_of_conduct
+dma_classic/sqlserver
+dma_classic/mysql
+dma_classic/postgres
 ```

@@ -1,4 +1,4 @@
-# Microsoft SQL Server Collector
+# SQL Server
 
 The DMA Microsoft SQL Server collector provides standalone offline scripts (`collect-data.ps1` on Windows PowerShell 5.1+ and `collect-data.sh` on Linux and macOS). It supports SQL Server 2008 R2 (best-effort) and 2012–2025, Cloud SQL, Amazon RDS, Azure SQL Database, Azure SQL Managed Instance, and Azure Arc-enabled SQL Server.
 
@@ -7,8 +7,6 @@ The DMA Microsoft SQL Server collector provides standalone offline scripts (`col
 - **Windows**: [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip)
 - **Linux / macOS**: [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
-
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
 ## Overview
 

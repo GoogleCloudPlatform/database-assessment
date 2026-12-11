@@ -15,8 +15,6 @@ This repository distributes the DMA collectors, which gather database metadata f
 | [PostgreSQL](https://googlecloudplatform.github.io/database-assessment/collectors/postgres.html) | [dma-collector-postgres-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-linux.zip) | [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip) |
 | [SAP ASE](https://googlecloudplatform.github.io/database-assessment/collectors/sybase.html) | [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip) | [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip) |
 
-The same archives are also published on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
-
 ## Verify a download
 
 Download [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) into the same folder as your archive and run:
@@ -29,10 +27,6 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 Unzip the downloaded archive, review the bundled `REQUIRED_PRIVILEGES.md` and per-engine guide linked above, and follow `README.txt`.
 
-## DMA Classic
-
-DMA Classic `4.3.49` is the last DMA Classic build, for SQL Server, MySQL, and PostgreSQL. See the [DMA Classic download page](https://googlecloudplatform.github.io/database-assessment/dma_classic.html) for archive links and checksums. Its source is at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag.
-
 ## Documentation
 
-For per-engine setup, privileges, cloud metrics, custom host performance CSV, and release documentation, see the [DMA Collectors documentation](https://googlecloudplatform.github.io/database-assessment/).
+For per-engine setup, privileges, cloud metrics, and custom host performance CSV documentation, see the [DMA Collectors documentation](https://googlecloudplatform.github.io/database-assessment/).

@@ -1,4 +1,4 @@
-# Oracle Collector
+# Oracle
 
 The DMA Oracle collector provides standalone offline scripts (`collect-data.sh` on Linux, AIX, Solaris, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+) for Oracle Database 9i through 23ai.
 
@@ -7,8 +7,6 @@ The DMA Oracle collector provides standalone offline scripts (`collect-data.sh` 
 - **Linux / AIX / Solaris / macOS**: [dma-collector-oracle-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-linux.zip)
 - **Windows**: [dma-collector-oracle-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
-
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
 ## Overview
 
@@ -196,7 +194,7 @@ When connecting to a single PDB or a Non-CDB instance, target that service with 
 
 ## Performance sources and standby behavior
 
-- **Performance source (`--stats-src`, `-StatsSrc`)**: Select `awr`, `statspack`, or `none`. Bash requires `--stats-src` and prompts on an interactive terminal if omitted (`--precheck` defaults to `none`, and `emcli` defaults to `awr`). PowerShell defaults to `none` (`awr` in `emcli` mode).
+- **Performance source (`--stats-src`, `-StatsSrc`)**: Select `awr`, `statspack`, or `none`. Bash requires `--stats-src` and prompts on an interactive terminal if omitted. Non-interactive Bash runs default `--precheck` to `none` and `emcli` to `awr`. PowerShell defaults to `none` (`awr` in `emcli` mode).
 - **AWR, Statspack, and live `GV$` views**: Pass `--stats-src awr --accept-diagnostics-license` when Oracle Diagnostics Pack is licensed, with `--stats-window` accepting 1–365 days (default 30). If license confirmation or snapshots are missing, `--stats-src awr` falls back to Statspack and then live counters. Pass `--stats-src statspack` for `PERFSTAT.STATS$*`, or `--stats-src none` for live `GV$SYSSTAT`, `GV$SYSTEM_EVENT`, `GV$OSSTAT`, and `GV$SQL` views.
 - **`MOUNTED` instances and physical standbys**: When an instance is `MOUNTED`, the collector restricts queries to standby-safe views (`V$DATABASE`, `V$INSTANCE`, parameters, archive destinations, Exadata cells, live counters, connections, and host or cloud telemetry). On physical standbys, AWR queries scope to the local node and Statspack collection is skipped.
 

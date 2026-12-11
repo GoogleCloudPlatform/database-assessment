@@ -1,4 +1,4 @@
-# Custom Host Performance CSV (`host_perf_metrics.csv`)
+# Custom Performance Format
 
 You can supply historical metrics from an external monitoring system to DMA as a `host_perf_metrics.csv` file. Supported sources include Prometheus, Thanos, VictoriaMetrics, Datadog, Dynatrace, New Relic, Zabbix, SolarWinds, VMware vCenter, and data warehouses.
 

@@ -1,4 +1,4 @@
-# Cloud Provider Metrics & Machine Specs
+# Machine & Cloud Provider Metrics
 
 Local OS commands cannot inspect the underlying hypervisor or managed hardware on cloud-hosted databases. Cloud metric collection covers AWS (RDS, Aurora, DocumentDB, EC2) and Azure (SQL Database, Managed Instance, Flexible Server, Cosmos DB, VMs). It also supports Google Cloud (Cloud SQL, AlloyDB, Compute Engine), OCI (Base DB, Autonomous DB, Exascale, PostgreSQL, MySQL HeatWave), MongoDB Atlas, and Prometheus.
 

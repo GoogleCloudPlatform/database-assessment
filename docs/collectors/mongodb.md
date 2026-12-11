@@ -1,4 +1,4 @@
-# MongoDB Collector
+# MongoDB
 
 The DMA MongoDB collector provides offline scripts (`collect-data.sh` on Linux and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+) for MongoDB 4.2 through 8.0, MongoDB Atlas, Amazon DocumentDB, and Azure Cosmos DB for MongoDB.
 
@@ -7,8 +7,6 @@ The DMA MongoDB collector provides offline scripts (`collect-data.sh` on Linux a
 - **Linux / macOS**: [dma-collector-mongodb-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-linux.zip)
 - **Windows**: [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
-
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
 ## Overview
 

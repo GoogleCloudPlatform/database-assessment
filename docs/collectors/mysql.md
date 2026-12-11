@@ -1,4 +1,4 @@
-# MySQL and MariaDB Collector
+# MySQL & MariaDB
 
 The DMA MySQL and MariaDB collector provides standalone offline scripts (`collect-data.sh` on Linux, AIX, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+). It supports MySQL 5.6–9.x, MariaDB 10.3–11.x, Percona Server, Cloud SQL, Amazon RDS and Aurora, Azure Database for MySQL, and OCI MySQL HeatWave.
 
@@ -7,8 +7,6 @@ The DMA MySQL and MariaDB collector provides standalone offline scripts (`collec
 - **Linux / AIX / macOS**: [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip)
 - **Windows**: [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
-
-The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
 ## Overview
 
