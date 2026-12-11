@@ -9,10 +9,12 @@ For new assessments and MariaDB support, use the DMA [MySQL & MariaDB](../collec
 - **Collection archive**: [db-migration-assessment-collection-scripts-mysql.zip](https://dl.google.com/database-migration-accelerator/classic/releases/latest/db-migration-assessment-collection-scripts-mysql.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/classic/releases/latest/SHA256SUMS)
 
-Verify the downloaded archive:
+Verify the downloaded archive on Linux (`sha256sum`) or macOS (`shasum`):
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
+# macOS:
+shasum -a 256 --check --ignore-missing SHA256SUMS
 ```
 
 ## Prerequisites
@@ -44,7 +46,8 @@ unzip ../db-migration-assessment-collection-scripts-mysql.zip
   --collectionUserName dmacollector \
   --collectionUserPass '<password>' \
   --hostName mysql-prod.example.com \
-  --port 3306
+  --port 3306 \
+  --databaseService mysql
 ```
 
 ### Common parameters
@@ -52,15 +55,11 @@ unzip ../db-migration-assessment-collection-scripts-mysql.zip
 | Flag | Description |
 | :--- | :--- |
 | `--hostName`, `--port` | Target MySQL host and listener port. |
-| `--databaseService` | Collect a single database. Omit to collect all databases in the instance. |
+| `--databaseService` | Required initial database or schema name passed to `mysql` (such as `mysql` or `information_schema`). Collection covers all accessible databases in the instance. |
 | `--collectionUserName`, `--collectionUserPass` | Database credentials. |
-| `--connectionStr` | Alternative single-string format: `{user}/{password}@//{host}:{port}[/{database}]`. |
+| `--connectionStr` | Alternative single-string format: `{user}/{password}@//{host}:{port}/{database}`. |
 | `--vmUserName` | SSH username on `--hostName` to collect remote host hardware specifications. |
 | `--extraSSHArg` | Additional arguments forwarded to `ssh` (repeatable, such as `--extraSSHArg -p --extraSSHArg 2222`). |
 | `--manualUniqueId` | Optional short identifier attached to the collection. |
 
 The script writes the output archive into `output/`. Do not rename or modify files inside the archive before uploading to Migration Center.
-
-## Source
-
-The source for DMA Classic `4.3.49` is at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag.
