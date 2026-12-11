@@ -104,7 +104,3 @@ Run `dma-collection-masker` on a folder containing one or more SQL Server archiv
 ```
 
 Keep the generated mapping key file offline and never upload it with the masked archive.
-
-## Source
-
-The source for DMA Classic `4.3.49` is at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag.

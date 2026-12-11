@@ -60,7 +60,3 @@ unzip ../db-migration-assessment-collection-scripts-postgres.zip
 | `--manualUniqueId` | Optional short identifier attached to the collection. |
 
 The script writes the output archive into `output/`. Do not rename or modify files inside the archive before uploading to Migration Center.
-
-## Source
-
-The source for DMA Classic `4.3.49` is at the [`classic-v4.3.49`](https://github.com/GoogleCloudPlatform/database-assessment/tree/classic-v4.3.49) tag.
