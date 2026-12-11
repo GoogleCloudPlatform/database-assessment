@@ -6,14 +6,14 @@ This repository distributes the DMA collectors, which gather database metadata f
 
 | Engine | Linux | Windows |
 | :--- | :--- | :--- |
-| Databricks | [dma-collector-databricks-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-linux.zip) | [dma-collector-databricks-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-windows.zip) |
-| IBM Db2 | [dma-collector-db2-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-linux.zip) | [dma-collector-db2-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-windows.zip) |
-| MongoDB | [dma-collector-mongodb-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-linux.zip) | [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip) |
-| Microsoft SQL Server | [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip) | [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip) |
-| MySQL and MariaDB | [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip) | [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip) |
-| Oracle | [dma-collector-oracle-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-linux.zip) | [dma-collector-oracle-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-windows.zip) |
-| PostgreSQL | [dma-collector-postgres-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-linux.zip) | [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip) |
-| SAP ASE | [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip) | [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip) |
+| [Databricks](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/databricks.html) | [dma-collector-databricks-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-linux.zip) | [dma-collector-databricks-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-windows.zip) |
+| [IBM Db2](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/db2.html) | [dma-collector-db2-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-linux.zip) | [dma-collector-db2-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-windows.zip) |
+| [MongoDB](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/mongodb.html) | [dma-collector-mongodb-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-linux.zip) | [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip) |
+| [Microsoft SQL Server](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/mssql.html) | [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip) | [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip) |
+| [MySQL and MariaDB](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/mysql.html) | [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip) | [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip) |
+| [Oracle](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/oracle.html) | [dma-collector-oracle-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-linux.zip) | [dma-collector-oracle-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-windows.zip) |
+| [PostgreSQL](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/postgres.html) | [dma-collector-postgres-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-linux.zip) | [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip) |
+| [SAP ASE](https://googlecloudplatform.github.io/database-assessment/user_guide/collectors/sybase.html) | [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip) | [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip) |
 
 The same archives are also published on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -27,7 +27,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 ## Run a collector
 
-Unzip the downloaded archive and follow the bundled `README.txt`. Required database privileges are documented in `REQUIRED_PRIVILEGES.md` inside the archive.
+Unzip the downloaded archive, review the bundled `REQUIRED_PRIVILEGES.md` and per-engine guide linked above, and follow `README.txt`.
 
 ## DMA Classic
 
@@ -35,4 +35,4 @@ DMA Classic `4.3.49` is the last DMA Classic build, for SQL Server, MySQL, and P
 
 ## Documentation
 
-For detailed download, verification, and release documentation, see the [official documentation](https://googlecloudplatform.github.io/database-assessment/).
+For per-engine setup, privileges, cloud metrics, custom host performance CSV, and release documentation, see the [official documentation](https://googlecloudplatform.github.io/database-assessment/).
