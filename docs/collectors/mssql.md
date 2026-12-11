@@ -6,7 +6,7 @@ The DMA Microsoft SQL Server collector provides standalone offline collection sc
 
 - **Windows**: [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip)
 - **Linux / macOS**: [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip)
-- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../collectors.md#verify-a-download))
+- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
 The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -24,7 +24,7 @@ The SQL Server collector writes pipe-delimited (`|`) `dma__mssql_*.csv` files an
 | **Script Platforms** | Windows PowerShell 5.1+ (`collect-data.ps1`), Linux / macOS (`collect-data.sh`) |
 | **Client Tool** | `sqlcmd` / `Invoke-Sqlcmd` (including Windows Integrated Authentication `-IntegratedAuth` / `-E`) |
 | **Built-In Database History** | `system_health` ring buffers and XEL error counts, Azure SQL DB / Managed Instance 14-day resource stats, per-database Query Store 30-day hourly rollups (2016+), `msdb` log backup rates, and single-shot DMV delta counters (`--min-delta-seconds 5`) |
-| **Host & Cloud Telemetry** | Cloud metrics enabled by default (`--cloud-metrics auto`, 30-day lookback; `--cloud-metrics off` disables — {doc}`cloud_metrics`), Windows PerfMon / Linux `/proc` host counters, co-hosted service discovery, Linux `sadf` ring-buffer history (local or `--vm-user` SSH), and optional {doc}`host_perf_metrics_csv` |
+| **Host & Cloud Telemetry** | Cloud metrics enabled by default (`--cloud-metrics auto`, 30-day lookback; `--cloud-metrics off` disables — {doc}`../telemetry/cloud_metrics`), Windows PerfMon / Linux `/proc` host counters, co-hosted service discovery, Linux `sadf` ring-buffer history (local or `--vm-user` SSH), and optional {doc}`../telemetry/host_perf_metrics_csv` |
 
 ## Least-Privilege Read-Only User Setup
 

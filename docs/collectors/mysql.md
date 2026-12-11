@@ -6,7 +6,7 @@ The DMA MySQL and MariaDB collector provides standalone offline collection scrip
 
 - **Linux / AIX / macOS**: [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip)
 - **Windows**: [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip)
-- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../collectors.md#verify-a-download))
+- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
 The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -20,7 +20,7 @@ The MySQL collector writes pipe-delimited (`|`) `dma__mysql_*.csv` files and `dm
 | **Script Platforms** | Linux / AIX / macOS (`collect-data.sh`), Windows PowerShell 5.1+ (`collect-data.ps1`) |
 | **Client Tool** | `mysql` or `mariadb` CLI |
 | **Workload Telemetry** | Single-shot delta sampling (`--min-delta-seconds 5`), optional multi-sample `--sample-duration` over `GLOBAL_STATUS`, and `performance_schema` wait, memory, and statement digest summaries |
-| **Host, Cloud & Prometheus Telemetry** | Cloud metrics enabled by default (`--cloud-metrics auto`, 30-day lookback; `--cloud-metrics off` disables — {doc}`cloud_metrics`), optional `--prometheus-url` (`mysqld_exporter` & `node_exporter` / Percona PMM), local or `--vm-user` SSH OS ring-buffer history (`host_history`, Bash only), live host counters, and optional {doc}`host_perf_metrics_csv` |
+| **Host, Cloud & Prometheus Telemetry** | Cloud metrics enabled by default (`--cloud-metrics auto`, 30-day lookback; `--cloud-metrics off` disables — {doc}`../telemetry/cloud_metrics`), optional `--prometheus-url` (`mysqld_exporter` & `node_exporter` / Percona PMM), local or `--vm-user` SSH OS ring-buffer history (`host_history`, Bash only), live host counters, and optional {doc}`../telemetry/host_perf_metrics_csv` |
 
 ## Least-Privilege Read-Only User Setup
 

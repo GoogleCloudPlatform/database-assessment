@@ -243,7 +243,7 @@ The project uses UV dependency groups defined in `pyproject.toml`:
 - **dev**: All development dependencies (`lint`, `test`, and `docs`)
 - **test**: Test dependencies (`pytest`, `pytest-cov`, and `pytest-xdist`)
 - **lint**: Linting tools (`ruff`, `mypy`, `pre-commit`, `pyyaml`, `types-pyyaml`)
-- **docs**: Documentation tools (`sphinx`, `sphinx-immaterial`, `myst-parser`, `sphinx-design`)
+- **docs**: Documentation tools (`sphinx`, `shibuya`, `myst-parser`, `sphinx-design`, `sphinx-copybutton`)
 
 ### Install Specific Groups
 

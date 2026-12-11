@@ -28,4 +28,4 @@ The source for DMA Classic `4.3.49` is preserved at tag [`classic-v4.3.49`](http
 
 ## Moving to DMA
 
-For new assessments and expanded engine coverage (including Oracle, IBM Db2, MongoDB, Databricks, and SAP ASE), see [DMA Collectors](collectors.md).
+For new assessments and expanded engine coverage (including Oracle, IBM Db2, MongoDB, Databricks, and SAP ASE), see [DMA Collectors](index.md).

@@ -6,7 +6,7 @@ The DMA MongoDB collector provides standalone offline collection scripts (`colle
 
 - **Linux / macOS**: [dma-collector-mongodb-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-linux.zip)
 - **Windows**: [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip)
-- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../collectors.md#verify-a-download))
+- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
 The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -21,8 +21,8 @@ The MongoDB collector inspects cluster topology, WiredTiger storage and cache st
 | **Client Tool** | `mongosh` |
 | **Sampling Strategy** | Reservoir `$sample` (default 1,000 documents per collection, shared across `collection_details` and `data_types`) with `.find().limit(N)` fallback, plus single-shot delta sampling (`--min-delta-seconds 5`) |
 | **Workload & OS History** | Local FTDC `diagnostic.data` 30-day history, opt-in `--oplog-history` (30-day window), OS ring-buffer history (30-day default via Linux `sadf` and AIX `topasout -R detailed`), and optional `--prometheus-url` |
-| **Cloud Telemetry** | Enabled by default (`--cloud-metrics auto` / `atlas`, 30-day lookback; disable with `--cloud-metrics off`): MongoDB Atlas API v2, AWS CloudWatch (`AWS/DocDB`, `AWS/EC2`), Azure Monitor, Google Cloud, and OCI ({doc}`cloud_metrics`) |
-| **Custom Host Telemetry** | Optional `host_perf_metrics.csv` ({doc}`host_perf_metrics_csv`) |
+| **Cloud Telemetry** | Enabled by default (`--cloud-metrics auto` / `atlas`, 30-day lookback; disable with `--cloud-metrics off`): MongoDB Atlas API v2, AWS CloudWatch (`AWS/DocDB`, `AWS/EC2`), Azure Monitor, Google Cloud, and OCI ({doc}`../telemetry/cloud_metrics`) |
+| **Custom Host Telemetry** | Optional `host_perf_metrics.csv` ({doc}`../telemetry/host_perf_metrics_csv`) |
 
 ## Least-Privilege Read-Only User Setup
 

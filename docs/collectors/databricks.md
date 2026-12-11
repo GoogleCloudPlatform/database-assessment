@@ -6,7 +6,7 @@ The DMA Databricks collector gathers workspace metadata, Unity Catalog object in
 
 - **Linux / macOS**: [dma-collector-databricks-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-linux.zip)
 - **Windows**: [dma-collector-databricks-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-windows.zip)
-- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../collectors.md#verify-a-download))
+- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
 The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -114,7 +114,7 @@ Every Databricks collection archive includes `dma_manifest.json` and pipe-delimi
 | `lakeflow_jobs_summary` | SQL | Lakeflow job and task execution summary from `system.lakeflow` |
 | `predictive_optimization_storage` | SQL | Storage maintenance (`OPTIMIZE`), clustering, and `VACUUM` telemetry from `system.storage` |
 | `db_machine_specs` | Helper | Optional host hardware specs |
-| `cloud_metrics` | Helper | Optional 30-day cloud control-plane performance metrics (see {doc}`cloud_metrics`) |
+| `cloud_metrics` | Helper | Optional 30-day cloud control-plane performance metrics (see {doc}`../telemetry/cloud_metrics`) |
 
 ## De-Identification (`--mask` / `-Mask`)
 

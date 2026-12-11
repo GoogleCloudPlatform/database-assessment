@@ -6,7 +6,7 @@ The DMA SAP Adaptive Server Enterprise (SAP ASE) collector provides standalone o
 
 - **Linux / AIX / Solaris**: [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip)
 - **Windows**: [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip)
-- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../collectors.md#verify-a-download))
+- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
 The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -15,7 +15,7 @@ The same archives are mirrored on [GitHub Releases](https://github.com/GoogleClo
 | Deployment | Editions & Versions | Notes |
 | :--- | :--- | :--- |
 | **SAP ASE on Linux / UNIX (AIX, Solaris, HP-UX) / Windows** | 15.0, 15.5, 15.7, 16.0 (SP02–SP04), Express & Developer Editions | Full catalog, MDA (`mon*`) monitoring, and local/remote OS telemetry |
-| **SAP ASE on Cloud IaaS VMs** | Compute Engine, AWS EC2, Azure VMs, OCI Compute | Supports `--cloud-metrics auto` (30-day default via `--cloud-days 30` — {doc}`cloud_metrics`) |
+| **SAP ASE on Cloud IaaS VMs** | Compute Engine, AWS EC2, Azure VMs, OCI Compute | Supports `--cloud-metrics auto` (30-day default via `--cloud-days 30` — {doc}`../telemetry/cloud_metrics`) |
 
 ### Required Database Roles & Permissions
 
@@ -144,6 +144,6 @@ Every SAP ASE collection archive contains `dma_manifest.json` and pipe-delimited
 | `source_details` | Per-DB | `<db>..sysobjects`, `sysusers`, `syscomments` | Per-object Sybase T-SQL procedural and SQL feature counts |
 | `backups` | Host | `$SYBASE/$SYBASE_ASE/dumphist` | Optional on-host database and transaction log dump intervals |
 | `db_machine_specs` | Host | Local or SSH OS probe | Physical cores, sockets, logical CPUs, total RAM, OS distribution, and CPU architecture |
-| `cloud_metrics` | Cloud API | Cloud Monitoring / CloudWatch / Azure Monitor / OCI Monitoring | Default 30-day 5-minute cloud control-plane telemetry ({doc}`cloud_metrics`) |
+| `cloud_metrics` | Cloud API | Cloud Monitoring / CloudWatch / Azure Monitor / OCI Monitoring | Default 30-day 5-minute cloud control-plane telemetry ({doc}`../telemetry/cloud_metrics`) |
 | `host_counters` | Sampling (Host) | Local OS counters | Sampled OS CPU, memory, disk IOPS/throughput, and network counters |
-| `host_history` | Host | `sadf -d -U` / `topasout -R detailed` | Historical OS CPU, memory, and disk I/O ring-buffer time series (or optional {doc}`host_perf_metrics_csv`) |
+| `host_history` | Host | `sadf -d -U` / `topasout -R detailed` | Historical OS CPU, memory, and disk I/O ring-buffer time series (or optional {doc}`../telemetry/host_perf_metrics_csv`) |

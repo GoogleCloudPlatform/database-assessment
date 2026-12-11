@@ -6,7 +6,7 @@ The DMA IBM Db2 collector provides standalone offline collection scripts (`colle
 
 - **Linux / UNIX / macOS**: [dma-collector-db2-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-linux.zip)
 - **Windows**: [dma-collector-db2-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-windows.zip)
-- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../collectors.md#verify-a-download))
+- **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) (see [Verify a download](../index.md#verify-a-download))
 
 The same archives are mirrored on [GitHub Releases](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest).
 
@@ -20,8 +20,8 @@ The Db2 collector writes pipe-delimited (`|`) `dma__db2_*.csv` files and `dma_ma
 | **Script Platforms** | Linux / AIX / Solaris / macOS (`collect-data.sh`), Windows PowerShell 5.1+ (`collect-data.ps1`) |
 | **Client Tool** | `db2` Command Line Processor |
 | **Workload Telemetry** | `MON_GET_*` monitoring table functions with single-shot delta sampling (`--min-delta-seconds 5`), sampled OS counters, and 30-day OS ring-buffer history (Linux `sadf` and AIX `topasout -R detailed`) |
-| **Cloud Telemetry** | Enabled by default (`--cloud-metrics auto`, 30-day lookback; disable with `--cloud-metrics off`): AWS CloudWatch (RDS for Db2 and EC2), Google Cloud Monitoring, Azure Monitor ({doc}`cloud_metrics`) |
-| **Custom Host Telemetry** | Optional `host_perf_metrics.csv` ({doc}`host_perf_metrics_csv`) |
+| **Cloud Telemetry** | Enabled by default (`--cloud-metrics auto`, 30-day lookback; disable with `--cloud-metrics off`): AWS CloudWatch (RDS for Db2 and EC2), Google Cloud Monitoring, Azure Monitor ({doc}`../telemetry/cloud_metrics`) |
+| **Custom Host Telemetry** | Optional `host_perf_metrics.csv` ({doc}`../telemetry/host_perf_metrics_csv`) |
 
 ## Least-Privilege Read-Only User Setup
 
