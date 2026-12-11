@@ -1,8 +1,8 @@
-# Microsoft SQL Server (Classic)
+# SQL Server
 
 DMA Classic `4.3.49` is the final DMA Classic release for Microsoft SQL Server. It collects catalog metadata, configuration settings, and Perfmon workload metrics for Migration Center assessments.
 
-For new assessments, use the [Microsoft SQL Server Collector](../collectors/mssql.md).
+For new assessments, use the DMA [SQL Server](../collectors/mssql.md) collector.
 
 ## Download
 

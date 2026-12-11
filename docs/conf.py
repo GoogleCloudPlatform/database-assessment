@@ -58,20 +58,6 @@ html_theme_options = {
     "nav_links": [
         {"title": "Collectors", "url": "index"},
         {"title": "Telemetry", "url": "telemetry/cloud_metrics"},
-        {
-            "title": "DMA Classic",
-            "url": "dma_classic",
-            "children": [
-                {"title": "Microsoft SQL Server", "url": "dma_classic/sqlserver"},
-                {"title": "MySQL", "url": "dma_classic/mysql"},
-                {"title": "PostgreSQL", "url": "dma_classic/postgres"},
-            ],
-        },
-        {
-            "title": "Releases",
-            "url": "https://github.com/GoogleCloudPlatform/database-assessment/releases/latest",
-            "external": True,
-        },
     ],
 }
 

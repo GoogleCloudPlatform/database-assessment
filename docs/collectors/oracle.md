@@ -1,4 +1,4 @@
-# Oracle Collector
+# Oracle
 
 The DMA Oracle collector provides standalone offline scripts (`collect-data.sh` on Linux, AIX, Solaris, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+) for Oracle Database 9i through 23ai.
 

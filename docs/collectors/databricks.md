@@ -1,4 +1,4 @@
-# Databricks Collector
+# Databricks
 
 The DMA Databricks collector gathers workspace metadata, Unity Catalog object inventory, query workload telemetry, node utilization, and DBU usage across **Databricks on AWS**, **Azure Databricks**, and **Databricks on Google Cloud**. It queries Databricks SQL system tables over the Statement Execution REST API 2.0 without PySpark notebooks or interactive clusters.
 

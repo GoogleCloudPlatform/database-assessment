@@ -1,4 +1,4 @@
-# MongoDB Collector
+# MongoDB
 
 The DMA MongoDB collector provides offline scripts (`collect-data.sh` on Linux and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+) for MongoDB 4.2 through 8.0, MongoDB Atlas, Amazon DocumentDB, and Azure Cosmos DB for MongoDB.
 

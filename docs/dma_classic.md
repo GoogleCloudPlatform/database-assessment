@@ -11,7 +11,7 @@ DMA Classic `4.3.49` is the final DMA Classic release, covering Microsoft SQL Se
 ::::{grid} 1 1 3 3
 :gutter: 3
 
-:::{grid-item-card} Microsoft SQL Server
+:::{grid-item-card} SQL Server
 :link: dma_classic/sqlserver
 :link-type: doc
 

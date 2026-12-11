@@ -1,4 +1,4 @@
-# IBM Db2 Collector
+# IBM Db2
 
 The DMA IBM Db2 collector supports **IBM Db2 LUW** 10.5–12.1+, Db2 Warehouse, Db2 pureScale, Db2 DPF, Amazon RDS for Db2, and IBM Cloud Db2. Run `collect-data.sh` on Linux, AIX, Solaris, or macOS, or `collect-data.ps1` on Windows PowerShell 5.1+. Db2 for z/OS and Db2 for i are not supported.
 

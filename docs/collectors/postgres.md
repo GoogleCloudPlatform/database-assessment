@@ -1,4 +1,4 @@
-# PostgreSQL Collector
+# PostgreSQL
 
 The DMA PostgreSQL collector provides standalone offline scripts (`collect-data.sh` on Linux, AIX, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+). It supports PostgreSQL 9.6–18+, AlloyDB, Cloud SQL for PostgreSQL, Amazon RDS and Aurora PostgreSQL, Azure Database for PostgreSQL, and OCI Database with PostgreSQL.
 

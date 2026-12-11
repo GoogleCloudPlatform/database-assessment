@@ -1,4 +1,4 @@
-# MySQL and MariaDB Collector
+# MySQL & MariaDB
 
 The DMA MySQL and MariaDB collector provides standalone offline scripts (`collect-data.sh` on Linux, AIX, and macOS, and `collect-data.ps1` on Windows PowerShell 5.1+). It supports MySQL 5.6–9.x, MariaDB 10.3–11.x, Percona Server, Cloud SQL, Amazon RDS and Aurora, Azure Database for MySQL, and OCI MySQL HeatWave.
 
