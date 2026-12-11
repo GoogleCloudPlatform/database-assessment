@@ -40,13 +40,13 @@ You can run collection with an existing `sysadmin` account or create a least-pri
 .\createUserForAssessmentWithWindowsAuth.bat -serverName MS-SERVER1 -port 1433 -collectionUserName dmacollector -collectionUserPass <user_pass>
 ```
 
-For manual provisioning on self-managed SQL Server, run these grants in `master`:
+For manual provisioning on self-managed SQL Server, run these server-level grants:
 
 ```sql
+USE [master];
 GRANT VIEW SERVER STATE TO [dmacollector];
 GRANT VIEW ANY DATABASE TO [dmacollector];
 GRANT VIEW ANY DEFINITION TO [dmacollector];
-GRANT EXECUTE ON OBJECT::master.dbo.xp_readerrorlog TO [dmacollector];
 -- SQL Server 2014 and newer:
 GRANT SELECT ALL USER SECURABLES TO [dmacollector];
 -- SQL Server 2022 and newer:
@@ -56,26 +56,42 @@ GRANT VIEW ANY PERFORMANCE DEFINITION TO [dmacollector];
 GRANT VIEW ANY SECURITY DEFINITION TO [dmacollector];
 ```
 
-Map the login to `msdb` so SQL Agent jobs, backup history, maintenance plans, and log shipping checks succeed without producing an `_ERROR.zip` archive:
-
-```sql
-USE [msdb];
-CREATE USER [dmacollector] FOR LOGIN [dmacollector];
-GRANT SELECT ON OBJECT::dbo.sysjobs TO [dmacollector];
-GRANT SELECT ON OBJECT::dbo.sysjobsteps TO [dmacollector];
-GRANT SELECT ON OBJECT::dbo.backupset TO [dmacollector];
-GRANT SELECT ON OBJECT::dbo.sysmaintplan_plans TO [dmacollector];
-GRANT SELECT ON OBJECT::dbo.log_shipping_primary_databases TO [dmacollector];
-GRANT SELECT ON OBJECT::dbo.syscollector_collection_sets TO [dmacollector];
-GRANT SELECT ON OBJECT::dbo.syspolicy_policies TO [dmacollector];
-```
-
 Map the login to each online user database and grant `VIEW DATABASE STATE`:
 
 ```sql
 USE [<user_database>];
 CREATE USER [dmacollector] FOR LOGIN [dmacollector];
 GRANT VIEW DATABASE STATE TO [dmacollector];
+```
+
+SQL Server 2008 R2 and 2012 do not support `SELECT ALL USER SECURABLES`. On those versions, grant read access to the `msdb` objects the collector reads. Without these grants the collector returns no SQL Agent jobs and reports maintenance plans, log shipping, and Database Mail as not in use:
+
+```sql
+USE [msdb];
+CREATE USER [dmacollector] FOR LOGIN [dmacollector];
+GRANT SELECT ON OBJECT::dbo.backupset TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.backupmediafamily TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysjobs TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysjobsteps TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.syscategories TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysmaintplan_plans TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysmaintplan_subplans TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.log_shipping_primary_databases TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.log_shipping_secondary_databases TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysmail_account TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysmail_profile TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysmail_profileaccount TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.sysmail_server TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.syscollector_collection_sets TO [dmacollector];
+GRANT SELECT ON OBJECT::dbo.syspolicy_policies TO [dmacollector];
+```
+
+To include the instance error log, add a `master` database user and grant `EXECUTE` on `xp_readerrorlog`:
+
+```sql
+USE [master];
+CREATE USER [dmacollector] FOR LOGIN [dmacollector];
+GRANT EXECUTE ON OBJECT::dbo.xp_readerrorlog TO [dmacollector];
 ```
 
 On Azure SQL Database, add the login to `##MS_DefinitionReader##`, `##MS_SecurityDefinitionReader##`, and `##MS_ServerStateReader##` in `master`, then create the user in each target database.
