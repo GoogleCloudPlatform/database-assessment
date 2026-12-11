@@ -1,0 +1,624 @@
+/* Google Cloud Documentation (cloud.google.com/docs) visual layer for Shibuya */
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Text:wght@400;500;600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap");
+
+:root {
+  --gc-canvas: #ffffff;
+  --gc-surface: #f8f9fa;
+  --gc-surface-hover: #f1f3f4;
+  --gc-border: #dadce0;
+  --gc-divider: #e8eaed;
+  --gc-text-primary: #202124;
+  --gc-text-secondary: #5f6368;
+  --gc-link: #1a73e8;
+  --gc-link-hover: #174ea6;
+  --gc-active-ink: #1967d2;
+  --gc-active-bg: #e8f0fe;
+  --gc-note-bg: #e8f0fe;
+  --gc-note-border: #1967d2;
+  --gc-note-ink: #174ea6;
+  --gc-tip-bg: #e6f4ea;
+  --gc-tip-border: #137333;
+  --gc-tip-ink: #0d652d;
+  --gc-warn-bg: #fef7e0;
+  --gc-warn-border: #b06000;
+  --gc-warn-ink: #8a4b00;
+  --gc-danger-bg: #fce8e6;
+  --gc-danger-border: #c5221f;
+  --gc-danger-ink: #a50e0e;
+
+  --gc-font-heading: "Google Sans", "Google Sans Text", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gc-font-sys: "Google Sans Text", "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gc-font-text: "Roboto", "Google Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gc-font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --sy-c-background: var(--gc-canvas);
+  --sy-c-background-contrast: var(--gc-surface);
+  --sy-c-surface: var(--gc-surface);
+  --sy-c-border: var(--gc-border);
+  --sy-c-divider: var(--gc-divider);
+  --sy-c-text: var(--gc-text-primary);
+  --sy-c-heading: var(--gc-text-primary);
+  --sy-c-bold: var(--gc-text-primary);
+  --sy-c-light: var(--gc-text-secondary);
+  --sy-c-link: var(--gc-link);
+  --sy-c-link-hover: var(--gc-link-hover);
+  --sy-c-foot-background: var(--gc-surface);
+  --sy-c-foot-divider: var(--gc-border);
+  --sy-c-foot-text: var(--gc-text-secondary);
+  --sy-s-navbar-height: 3.75rem;
+}
+
+html {
+  --sy-f-heading: var(--gc-font-heading) !important;
+  --sy-f-sys: var(--gc-font-sys) !important;
+  --sy-f-text: var(--gc-font-text) !important;
+  --sy-f-mono: var(--gc-font-mono) !important;
+}
+
+html.dark {
+  --gc-canvas: #202124;
+  --gc-surface: #282a2d;
+  --gc-surface-hover: #303134;
+  --gc-border: #3c4043;
+  --gc-divider: #3c4043;
+  --gc-text-primary: #e8eaed;
+  --gc-text-secondary: #9aa0a6;
+  --gc-link: #8ab4f8;
+  --gc-link-hover: #aecbfa;
+  --gc-active-ink: #8ab4f8;
+  --gc-active-bg: rgba(138, 180, 248, 0.14);
+  --gc-note-bg: rgba(138, 180, 248, 0.12);
+  --gc-note-border: #8ab4f8;
+  --gc-note-ink: #aecbfa;
+  --gc-tip-bg: rgba(129, 201, 149, 0.12);
+  --gc-tip-border: #81c995;
+  --gc-tip-ink: #a8dab5;
+  --gc-warn-bg: rgba(253, 214, 99, 0.12);
+  --gc-warn-border: #fdd663;
+  --gc-warn-ink: #fde293;
+  --gc-danger-bg: rgba(242, 139, 130, 0.14);
+  --gc-danger-border: #f28b82;
+  --gc-danger-ink: #f6aea9;
+
+  --sy-c-background: var(--gc-canvas);
+  --sy-c-background-contrast: var(--gc-surface);
+  --sy-c-surface: var(--gc-surface);
+  --sy-c-border: var(--gc-border);
+  --sy-c-divider: var(--gc-divider);
+  --sy-c-text: var(--gc-text-primary);
+  --sy-c-heading: var(--gc-text-primary);
+  --sy-c-bold: var(--gc-text-primary);
+  --sy-c-light: var(--gc-text-secondary);
+  --sy-c-link: var(--gc-link);
+  --sy-c-link-hover: var(--gc-link-hover);
+  --sy-c-foot-background: var(--gc-surface);
+  --sy-c-foot-divider: var(--gc-border);
+  --sy-c-foot-text: var(--gc-text-secondary);
+}
+
+/* Base typography */
+body {
+  font-family: var(--gc-font-text);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gc-text-primary);
+  background-color: var(--gc-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+.yue {
+  font-family: var(--gc-font-text);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--gc-text-primary);
+}
+
+.yue h1,
+.yue h2,
+.yue h3,
+.yue h4 {
+  font-family: var(--gc-font-heading);
+  color: var(--gc-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.yue h1 {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.yue h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--gc-divider);
+}
+
+.yue h3 {
+  font-size: 1.175rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.yue p,
+.yue li {
+  color: var(--gc-text-primary);
+}
+
+.yue a:not(.headerlink):not(.sd-btn):not(.sd-stretched-link) {
+  color: var(--gc-link);
+  text-decoration: none;
+}
+
+.yue a:not(.headerlink):not(.sd-btn):not(.sd-stretched-link):hover {
+  color: var(--gc-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* Sticky Google Cloud top header */
+.sy-head {
+  background-color: var(--gc-canvas);
+  border-bottom: 1px solid var(--gc-border);
+  box-shadow: none;
+}
+
+.sy-head-blur {
+  background-color: var(--gc-canvas);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.sy-head-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.sy-head-brand img + strong,
+.sy-head-brand strong {
+  display: inline-block;
+  font-family: var(--gc-font-heading);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--gc-text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sy-head-links a {
+  font-family: var(--gc-font-sys);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gc-text-secondary);
+  padding: 0.375rem 0.625rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sy-head-links a:hover {
+  color: var(--gc-text-primary);
+  background-color: var(--gc-surface-hover);
+}
+
+/* Left sidebar navigation with Google Cloud right-rounded active pill */
+.sy-lside {
+  border-right: 1px solid var(--gc-divider);
+}
+
+.globaltoc .caption,
+.globaltoc p.caption {
+  font-family: var(--gc-font-sys);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gc-text-secondary);
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+  padding-left: 0.75rem;
+}
+
+.globaltoc ul {
+  padding-right: 0.75rem;
+}
+
+.globaltoc li {
+  margin: 0.15rem 0;
+}
+
+.globaltoc a {
+  display: block;
+  font-family: var(--gc-font-sys);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--gc-text-primary);
+  border-radius: 0 20px 20px 0;
+  padding: 0.425rem 0.875rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.globaltoc a:hover {
+  background-color: var(--gc-surface-hover);
+  color: var(--gc-text-primary);
+}
+
+.globaltoc a.current,
+.globaltoc li.current > a.current {
+  background-color: var(--gc-active-bg);
+  color: var(--gc-active-ink);
+  font-weight: 500;
+  border-radius: 0 20px 20px 0;
+}
+
+/* Right-hand "On this page" TOC with Google Cloud 2px blue left bar */
+.sy-rside {
+  display: block;
+  visibility: visible;
+}
+
+.localtoc h3 {
+  font-family: var(--gc-font-sys);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gc-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.localtoc ul {
+  border-left: 1px solid var(--gc-divider);
+  padding-left: 0;
+}
+
+.localtoc li a {
+  font-family: var(--gc-font-sys);
+  font-size: 0.8125rem;
+  color: var(--gc-text-secondary);
+  padding: 0.25rem 0 0.25rem 0.875rem;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  display: block;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.localtoc li a:hover {
+  color: var(--gc-text-primary);
+}
+
+.localtoc li.active > a {
+  color: var(--gc-link);
+  font-weight: 500;
+  border-left: 2px solid var(--gc-link);
+}
+
+/* Google Cloud DevSite tinted admonitions (4px left accent border) */
+.yue .admonition {
+  position: relative;
+  border: none;
+  border-left: 4px solid var(--gc-note-border);
+  border-radius: 0 8px 8px 0;
+  background-color: var(--gc-note-bg);
+  padding: 0.9rem 1.125rem;
+  margin: 1.25rem 0;
+  box-shadow: none;
+  --color-3: var(--gc-note-border);
+}
+
+.yue .admonition:before {
+  top: 0.95rem;
+  left: 1rem;
+  width: 18px;
+  height: 18px;
+  background-color: var(--color-3);
+}
+
+.yue .admonition:after {
+  top: 1.18rem;
+  left: 1.22rem;
+  width: 11px;
+  height: 11px;
+}
+
+.yue .admonition > p.admonition-title {
+  font-family: var(--gc-font-sys);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gc-note-ink);
+  background: transparent;
+  padding: 0 0 0.35rem 1.65rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.yue .admonition > p:last-child,
+.yue .admonition > ul:last-child {
+  margin-bottom: 0;
+}
+
+.yue .admonition.tip,
+.yue .admonition.hint {
+  border-left-color: var(--gc-tip-border);
+  background-color: var(--gc-tip-bg);
+  --color-3: var(--gc-tip-border);
+}
+
+.yue .admonition.tip > p.admonition-title,
+.yue .admonition.hint > p.admonition-title {
+  color: var(--gc-tip-ink);
+}
+
+.yue .admonition.warning,
+.yue .admonition.caution,
+.yue .admonition.attention {
+  border-left-color: var(--gc-warn-border);
+  background-color: var(--gc-warn-bg);
+  --color-3: var(--gc-warn-border);
+}
+
+.yue .admonition.warning > p.admonition-title,
+.yue .admonition.caution > p.admonition-title,
+.yue .admonition.attention > p.admonition-title {
+  color: var(--gc-warn-ink);
+}
+
+.yue .admonition.danger,
+.yue .admonition.error {
+  border-left-color: var(--gc-danger-border);
+  background-color: var(--gc-danger-bg);
+  --color-3: var(--gc-danger-border);
+}
+
+.yue .admonition.danger > p.admonition-title,
+.yue .admonition.error > p.admonition-title {
+  color: var(--gc-danger-ink);
+}
+
+/* Underline-style sphinx-design tab sets */
+.yue .sd-tab-set {
+  margin: 1.25rem 0;
+  border-bottom: 1px solid var(--gc-divider);
+}
+
+.yue .sd-tab-set > label.sd-tab-label {
+  font-family: var(--gc-font-sys);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gc-text-secondary);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.6rem 0.9rem;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.yue .sd-tab-set > label.sd-tab-label:hover {
+  color: var(--gc-text-primary);
+  background-color: var(--gc-surface);
+}
+
+.yue .sd-tab-set > input:checked + label.sd-tab-label {
+  color: var(--gc-link);
+  background: transparent;
+  border-bottom: 2px solid var(--gc-link);
+}
+
+.yue .sd-tab-set > .sd-tab-content {
+  border: none;
+  border-top: 1px solid var(--gc-divider);
+  padding: 0.95rem 0 0.5rem 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Clean horizontal-rule download and reference tables */
+.yue table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--gc-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.9rem;
+  margin: 1.25rem 0;
+}
+
+.yue table thead,
+.yue table thead tr,
+.yue table thead th {
+  background-color: var(--gc-surface) !important;
+}
+
+.yue table thead th {
+  font-family: var(--gc-font-sys);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gc-text-secondary);
+  border-bottom: 1px solid var(--gc-border);
+  padding: 0.7rem 0.875rem;
+  text-align: left;
+}
+
+.yue table tbody td {
+  padding: 0.65rem 0.875rem;
+  border-bottom: 1px solid var(--gc-divider);
+  vertical-align: top;
+}
+
+.yue table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.yue table tbody tr:hover {
+  background-color: var(--gc-surface);
+}
+
+/* Bordered Google Cloud cards (sphinx-design) */
+.yue .sd-card {
+  background-color: var(--gc-canvas);
+  border: 1px solid var(--gc-border);
+  border-radius: 8px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.yue .sd-card:hover {
+  border-color: var(--gc-link);
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.18), 0 4px 8px rgba(60, 64, 67, 0.08);
+  transform: none;
+}
+
+.yue .sd-card-header {
+  font-family: var(--gc-font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--gc-text-primary);
+  background: transparent;
+  border-bottom: 1px solid var(--gc-divider);
+  padding: 0.875rem 1.125rem 0.625rem 1.125rem;
+}
+
+.yue .sd-card-body {
+  padding: 0.875rem 1.125rem;
+  color: var(--gc-text-secondary);
+  font-size: 0.925rem;
+}
+
+/* Code blocks and inline code */
+.yue code,
+.yue pre {
+  font-family: var(--gc-font-mono);
+}
+
+.yue :not(pre) > code {
+  font-size: 0.86em;
+  font-weight: 500;
+  background-color: var(--gc-surface);
+  color: var(--gc-text-primary);
+  padding: 0.08em 0.3em;
+  margin: 0;
+  border-radius: 4px;
+  border: none;
+}
+
+.yue :not(pre) > code::before,
+.yue :not(pre) > code::after {
+  content: none;
+}
+
+.yue a > code {
+  color: var(--gc-link);
+}
+
+.yue div.highlight {
+  background-color: var(--gc-surface);
+  border: 1px solid var(--gc-border);
+  border-radius: 8px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.yue div.highlight pre {
+  background-color: var(--gc-surface);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  padding: 0.9rem 1.05rem;
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* Copy button inside code blocks */
+button.copybtn {
+  border-radius: 6px;
+  background-color: var(--gc-canvas);
+  border: 1px solid var(--gc-border);
+  color: var(--gc-text-secondary);
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+button.copybtn:hover {
+  color: var(--gc-link);
+  border-color: var(--gc-link);
+}
+
+/* Responsive layout and zero horizontal overflow on mobile */
+.table-wrapper,
+.yue .wy-table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .sy-head-brand strong {
+    font-size: 1rem;
+  }
+
+  .yue h1 {
+    font-size: 1.625rem;
+  }
+
+  .yue h2 {
+    font-size: 1.275rem;
+  }
+
+  .yue .sd-tab-set > label.sd-tab-label {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .yue table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: normal;
+  }
+
+  .yue table td,
+  .yue table th {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .yue table td a,
+  .yue table td code {
+    overflow-wrap: anywhere;
+  }
+
+  .bottom-of-page,
+  .bottom-of-page a,
+  .sy-content {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .navigation {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .navigation-prev,
+  .navigation-next {
+    max-width: 100%;
+  }
+
+  .navigation-next {
+    margin-left: 0;
+  }
+}

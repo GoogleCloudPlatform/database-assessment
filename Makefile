@@ -56,10 +56,10 @@ install-uv:                                         ## Install latest version of
 	@echo "${OK} UV installed successfully"
 
 .PHONY: install
-install: destroy clean                              ## Install the project, dependencies, and pre-commit
+install: destroy clean                              ## Create a Python 3.14 venv and install dev dependencies
 	@echo "${INFO} Starting fresh installation..."
 	@./tools/setup-local-env.sh
-	@uv python pin 3.12 >/dev/null 2>&1
+	@uv python pin 3.14 >/dev/null 2>&1
 	@uv venv >/dev/null 2>&1
 	@uv sync --dev
 	@echo "${OK} Installation complete! 🎉"
@@ -136,12 +136,3 @@ test-unit:                                          ## Run unit tests only (no c
 	@echo "=> Running unit tests"
 	@uv run pytest tests/unit -n 0 --no-cov
 	@echo "=> Unit tests complete"
-
-.PHONY: test-all-pythons
-test-all-pythons:                                   ## Run the tests against all Python versions
-	@echo "=> Running test cases for Python 3.10-3.13"
-	@for version in 3.10 3.11 3.12 3.13; do \
-		echo "=> Testing with Python $$version"; \
-		uv run --python $$version pytest -n 2 --dist loadgroup --cov; \
-	done
-	@echo "=> Tests complete"

@@ -7,7 +7,7 @@ description = "Database Migration Assessment"
 license = { text = "Apache-2.0" }
 name = "dma"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 version = "4.3.49"
 
 # keywords for easier look-up on PyPI
@@ -23,18 +23,18 @@ keywords = [
     "database",
     "migration",
     "assessment",
+    "oracle",
     "postgres",
     "mysql",
-    "oracle",
-    "mssql",
-    "duckdb",
-    "litestar",
-    "dma",
-    "granian",
-    "gcp",
-    "google",
-    "alloydb",
     "mariadb",
+    "mssql",
+    "db2",
+    "mongodb",
+    "sybase",
+    "databricks",
+    "dma",
+    "google-cloud",
+    "alloydb",
 ]
 maintainers = [
     { name = "Cody Fincher", email = "codyfincher@google.com" },
@@ -44,14 +44,9 @@ maintainers = [
     { name = "Eri Santos", email = "erisantos@google.com" },
     { name = "Tim Chapman", email = "chapmantim@google.com" },
 ]
-# options under https://pypi.org/classifiers/
-classifiers = [ # ToDo: Modify according to your needs!
-    "Development Status :: 2 - Pre-Alpha",
+classifiers = [
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: Implementation :: CPython",
 ]
 dependencies = []
@@ -86,7 +81,6 @@ test = [
 lint = [
     "mypy>=1.13.0",
     "ruff>=0.14.0",
-    "pylint",
     "pre-commit>=3.5.0",
     "types-pyyaml",
     "pyyaml>=6",
@@ -94,7 +88,7 @@ lint = [
 
 docs = [
     "sphinx>=8.0.0",
-    "sphinx-immaterial>=0.13.0",
+    "shibuya>=2025.12.0",
     "myst-parser>=4.0.0",
     "sphinx-autobuild",
     "sphinx-copybutton",
@@ -121,7 +115,7 @@ autoSearchPaths = false
 exclude = ["docs/**/*.py", "tools/scripts/**/*.py"]
 extraPaths = []                                                # Include paths from PYTHONPATH env var and .env definition
 include = ["tools", "tests"]
-pythonVersion = "3.10"
+pythonVersion = "3.14"
 reportMissingImports = "information"
 reportMissingTypeStubs = "information"
 reportUnknownMemberType = "none"
@@ -131,7 +125,7 @@ typeCheckingMode = "standard"
 useLibraryCodeForTypes = true
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.14"
 disallow_untyped_defs = false
 files = ["tools/publish_dma_collectors.py", "tests"]
 follow_imports = "normal"     # "silent" for not following
@@ -255,7 +249,7 @@ lint.select = ["ALL"]
 lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 preview = true                                                    # preview features & checks, use with caution
 src = ["tests/", "tools/", "docs/", "notebooks/"]
-target-version = "py310"
+target-version = "py314"
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
