@@ -1,6 +1,6 @@
 # PostgreSQL
 
-DMA Classic `4.3.49` is the final DMA Classic release for PostgreSQL. It gathers catalog metadata, extensions, configuration settings, and host specifications for Migration Center assessments.
+DMA Classic `4.3.49` collects catalog metadata, extensions, configuration settings, and host specifications for PostgreSQL.
 
 For new assessments, use the DMA [PostgreSQL](../collectors/postgres.md) collector.
 

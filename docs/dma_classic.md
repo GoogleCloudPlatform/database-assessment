@@ -4,7 +4,7 @@ orphan: true
 
 # DMA Classic
 
-DMA Classic `4.3.49` is the final DMA Classic release, covering Microsoft SQL Server, MySQL, and PostgreSQL. No further DMA Classic builds will be published.
+DMA Classic `4.3.49` collection archives for SQL Server, MySQL, and PostgreSQL.
 
 ## Collectors
 

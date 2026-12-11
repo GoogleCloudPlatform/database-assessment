@@ -1,6 +1,6 @@
 # MySQL
 
-DMA Classic `4.3.49` is the final DMA Classic release for MySQL. It gathers catalog metadata, configuration settings, and host specifications for Migration Center assessments.
+DMA Classic `4.3.49` collects catalog metadata, configuration settings, and host specifications for MySQL.
 
 For new assessments and MariaDB support, use the DMA [MySQL & MariaDB](../collectors/mysql.md) collector.
 

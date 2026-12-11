@@ -104,8 +104,6 @@ Pass `--mask` (`-Mask` in PowerShell) to pseudonymize database, schema, table, c
 2. Review `REQUIRED_PRIVILEGES.md` and the per-engine guide before creating the read-only collection user.
 3. Run `collect-data.sh` or `collect-data.ps1` following `README.txt`.
 
-For the final DMA Classic `4.3.49` archives (SQL Server, MySQL, and PostgreSQL), see [DMA Classic](dma_classic.md).
-
 ```{toctree}
 :hidden:
 :maxdepth: 2
