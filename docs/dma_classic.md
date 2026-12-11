@@ -15,7 +15,7 @@ DMA Classic `4.3.49` collection archives for SQL Server, MySQL, and PostgreSQL.
 :link: dma_classic/sqlserver
 :link-type: doc
 
-Windows PowerShell and `sqlcmd` collection scripts for SQL Server 2008–2022 and Azure SQL Database.
+Windows PowerShell and `sqlcmd` collection scripts for SQL Server 2008 R2–2022, Azure SQL Database, and Azure SQL Managed Instance.
 :::
 
 :::{grid-item-card} MySQL

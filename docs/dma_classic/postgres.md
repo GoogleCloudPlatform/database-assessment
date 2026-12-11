@@ -9,10 +9,12 @@ For new assessments, use the DMA [PostgreSQL](../collectors/postgres.md) collect
 - **Collection archive**: [db-migration-assessment-collection-scripts-postgres.zip](https://dl.google.com/database-migration-accelerator/classic/releases/latest/db-migration-assessment-collection-scripts-postgres.zip)
 - **Checksums**: [SHA256SUMS](https://dl.google.com/database-migration-accelerator/classic/releases/latest/SHA256SUMS)
 
-Verify the downloaded archive:
+Verify the downloaded archive on Linux (`sha256sum`) or macOS (`shasum`):
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
+# macOS:
+shasum -a 256 --check --ignore-missing SHA256SUMS
 ```
 
 ## Prerequisites
