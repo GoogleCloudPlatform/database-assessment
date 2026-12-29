@@ -70,7 +70,7 @@ Run the packaged `./create-user.sh` or `.\create-user.ps1` wrapper, or execute `
 
 ::::
 
-For **OCI Autonomous Database**, `create-user.sh` and `create-user.ps1` default to `AS SYSDBA` (`sys`) and common user `C##DMA_COLLECTOR`, both of which are disallowed on Autonomous Database. Connect as `ADMIN` without `SYSDBA` using the wallet directory and a local collection user instead:
+For **OCI Autonomous Database**, `create-user.sh` and `create-user.ps1` default to `AS SYSDBA` (`sys`) and common user `C##DMA_COLLECTOR`, both of which are disallowed on Autonomous Database. Connect as `ADMIN` without `SYSDBA` using the wallet directory (`--tns-admin` / `-TnsAdmin`) and TNS alias (`--tns-alias` / `-TnsAlias`) with a local collection user instead:
 
 ::::{tab-set}
 
@@ -81,8 +81,8 @@ For **OCI Autonomous Database**, `create-user.sh` and `create-user.ps1` default 
 ./create-user.sh \
   -u ADMIN \
   --no-sysdba \
-  --wallet-path /path/to/wallet \
-  --connect-string mydb_high \
+  --tns-admin /path/to/wallet \
+  --tns-alias mydb_high \
   --collection-user DMAREADER \
   --stats-src awr
 ```
@@ -96,8 +96,8 @@ For **OCI Autonomous Database**, `create-user.sh` and `create-user.ps1` default 
 .\create-user.ps1 `
   -AdminUser "ADMIN" `
   -NoSysdba `
-  -WalletPath "C:\oracle\wallet" `
-  -ConnectString "mydb_high" `
+  -TnsAdmin "C:\oracle\wallet" `
+  -TnsAlias "mydb_high" `
   -CollectionUser "DMAREADER" `
   -StatsSrc awr
 ```
@@ -230,7 +230,7 @@ When connecting to a single PDB or a Non-CDB instance, target that service with 
 
 ### OCI Autonomous Database (mTLS wallet)
 
-Use `--tns-admin` with `--tns-alias` (or `--wallet <alias>` for auto-login wallet credentials) in Bash, or `-WalletPath` with `-ConnectString` (or `-Wallet <alias>`) in PowerShell:
+Use `--tns-admin` with `--tns-alias` (or `--wallet <alias>` for auto-login wallet credentials) in Bash, or `-TnsAdmin` with `-TnsAlias` (`-WalletPath` / `-ConnectString` and `-Wallet <alias>` are also supported) in PowerShell:
 
 ::::{tab-set}
 
@@ -258,12 +258,110 @@ export ORACLE_PASSWORD='<collection-user-password>'
 ```powershell
 $env:ORACLE_PASSWORD = '<collection-user-password>'
 .\collect-data.ps1 `
-  -WalletPath "C:\oracle\wallet" `
-  -ConnectString "mydb_high" `
+  -TnsAdmin "C:\oracle\wallet" `
+  -TnsAlias "mydb_high" `
   -User "DMAREADER" `
   -StatsSrc awr `
   -AcceptDiagnosticsLicense `
   -CloudMetrics auto `
+  -CloudDays 30 `
+  -Mask
+```
+
+:::
+
+::::
+
+### OCI 19c Base Database, Exadata, and Exascale
+
+On Oracle 19c Base Database systems where `V$PDBS.CLOUD_IDENTITY` is absent or `NULL`, pass `--oci-compartment-id` (or `--cloud-resource-id <ocid>` to target a specific DB System, Database, or Exadata/Exascale VM cluster OCID directly). Export `OCI_CLI_AUTH=instance_principal` when running from an OCI Compute instance with Instance Principal auth:
+
+::::{tab-set}
+
+:::{tab-item} Linux / UNIX
+:sync: linux
+
+```bash
+export ORACLE_PASSWORD='<collection-user-password>'
+export OCI_CLI_AUTH=instance_principal
+./collect-data.sh \
+  --host db19c-scan.sub.vcn.oraclevcn.com \
+  --port 1521 \
+  --database ORCL \
+  --user C##DMA_COLLECTOR \
+  --stats-src awr \
+  --accept-diagnostics-license \
+  --cloud-metrics oci \
+  --oci-compartment-id ocid1.compartment.oc1..example \
+  --cloud-days 30 \
+  --mask
+```
+
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+$env:ORACLE_PASSWORD = '<collection-user-password>'
+$env:OCI_CLI_AUTH = 'instance_principal'
+.\collect-data.ps1 `
+  -HostName "db19c-scan.sub.vcn.oraclevcn.com" `
+  -Port 1521 `
+  -Database "ORCL" `
+  -User "C##DMA_COLLECTOR" `
+  -StatsSrc awr `
+  -AcceptDiagnosticsLicense `
+  -CloudMetrics oci `
+  -OciCompartmentId "ocid1.compartment.oc1..example" `
+  -CloudDays 30 `
+  -Mask
+```
+
+:::
+
+::::
+
+### Self-managed Oracle on an OCI Compute VM
+
+When connecting over a private IP to a self-managed Oracle database on an OCI Compute VM, pass `--cloud-resource-id ocid1.instance.*` because remote OCI Compute lookup matches `display-name` rather than private IP:
+
+::::{tab-set}
+
+:::{tab-item} Linux / UNIX
+:sync: linux
+
+```bash
+export ORACLE_PASSWORD='<collection-user-password>'
+./collect-data.sh \
+  --host 10.0.1.25 \
+  --port 1521 \
+  --database ORCL \
+  --user C##DMA_COLLECTOR \
+  --stats-src awr \
+  --accept-diagnostics-license \
+  --cloud-provider oci \
+  --cloud-resource-id ocid1.instance.oc1.iad.example \
+  --cloud-days 30 \
+  --mask
+```
+
+:::
+
+:::{tab-item} Windows
+:sync: windows
+
+```powershell
+$env:ORACLE_PASSWORD = '<collection-user-password>'
+.\collect-data.ps1 `
+  -HostName "10.0.1.25" `
+  -Port 1521 `
+  -Database "ORCL" `
+  -User "C##DMA_COLLECTOR" `
+  -StatsSrc awr `
+  -AcceptDiagnosticsLicense `
+  -CloudProvider oci `
+  -CloudResourceId "ocid1.instance.oc1.iad.example" `
   -CloudDays 30 `
   -Mask
 ```

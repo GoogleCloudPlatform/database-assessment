@@ -199,4 +199,14 @@ Allow group DmaAssessmentReaders to read instances in compartment <compartment-n
 Allow group DmaAssessmentReaders to read metrics in compartment <compartment-name>
 ```
 
-When running the collector from an OCI Compute instance using **Instance Principal** authentication, grant the same statements to a dynamic group matching the collector VM (replace `group DmaAssessmentReaders` with `dynamic-group <dynamic-group-name>`) and export `OCI_CLI_AUTH=instance_principal` before running the collector.
+When running the collector from an OCI Compute instance using **Instance Principal** authentication, grant the same statements to a dynamic group matching the collector VM (replace `group DmaAssessmentReaders` with `dynamic-group <dynamic-group-name>`) and export `OCI_CLI_AUTH=instance_principal` before running the collector:
+
+```bash
+export OCI_CLI_AUTH=instance_principal
+./collect-data.sh \
+  --host db19c-scan.sub.vcn.oraclevcn.com --port 1521 --database ORCL --user C##DMA_COLLECTOR \
+  --stats-src awr --accept-diagnostics-license \
+  --cloud-metrics oci --oci-compartment-id ocid1.compartment.oc1..example --oci-region us-ashburn-1
+```
+
+For private-IP self-managed databases on OCI Compute VMs, pass `--cloud-provider oci --cloud-resource-id ocid1.instance.<region>..example` (PowerShell: `-CloudProvider oci -CloudResourceId "ocid1.instance.<region>..example"`).
