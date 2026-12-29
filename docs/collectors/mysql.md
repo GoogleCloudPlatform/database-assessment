@@ -77,6 +77,8 @@ Unblock-File .\*.ps1, .\*.psm1
 
 To collect Prometheus or Percona PMM metrics (`mysqld_exporter` and `node_exporter`), pass `--prometheus-url https://pmm.example.com:9090` (`-PrometheusUrl` in PowerShell). You can also set `PROMETHEUS_TOKEN` and `--prometheus-instance` when needed.
 
+For **OCI MySQL HeatWave**, pass `--oci-compartment-id <ocid>` (`-OciCompartmentId` in PowerShell) or `--cloud-resource-id <ocid>` because MySQL catalogs do not expose an OCI resource OCID (see {doc}`../telemetry/cloud_metrics`).
+
 For remote Linux or AIX hosts, pass `--vm-user <os_user>` (`-VmUser <os_user>` in PowerShell) to gather hardware specs over SSH. Bash (`collect-data.sh`) also gathers OS ring-buffer history (`host_history`) over SSH. On Windows, pass `-HostSpecCim` to collect hardware specs from remote Windows hosts over CIM.
 
 ## De-identification
