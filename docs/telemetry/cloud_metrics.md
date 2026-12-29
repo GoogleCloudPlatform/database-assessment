@@ -53,6 +53,21 @@ OCI's default Monitoring namespaces publish different metric sets per Oracle tar
 - **OCI Autonomous Database** (`oci_autonomous_database`): Collects `cpu_utilization_pct`, `memory_utilization_pct`, **`read_iops` only** (1-minute 8 KB physical block reads scaled by `1/60`), **`read_throughput_bytes_per_sec` only** (`IOThroughput` scaled by `1/60`), `storage_used_bytes`, and `active_connections`. OCI does not publish write IOPS, write throughput, or disk latency in `oci_autonomous_database`; run with `--stats-src awr` (included on Autonomous Database) for write I/O and wait latency.
 - **OCI Compute VM** (`oci_computeagent`): Collects `cpu_utilization_pct`, `memory_utilization_pct`, read/write IOPS, read/write throughput, and network RX/TX using MQL `.rate()` (sub-interval `stat_max` and `stat_p95` are left blank on cumulative `.rate()` counters). OCI Monitoring does not publish guest filesystem utilization or disk latency for Compute VMs; rely on AWR/Statspack or `host_history` (`sysstat`/`sar`) where available.
 
+### When `--oci-compartment-id` is required
+
+Pass `--oci-compartment-id <ocid>` (alias `--cloud-compartment`; `-OciCompartmentId` in PowerShell) only when the collector does not already know the target's OCI OCID and must list OCI resources by hostname or name. Without it in those cases, cloud metrics are skipped with `skipped_missing_scope`.
+
+- **Required (unless you pass `--cloud-resource-id <ocid>` instead)**:
+  - **Oracle 19c Base Database, Exadata, or Exascale** when `V$PDBS.CLOUD_IDENTITY` is absent or `NULL`, and **Oracle 11gR2–18c** on OCI (where `V$PDBS.CLOUD_IDENTITY` does not exist).
+  - **OCI Database with PostgreSQL** and **OCI MySQL HeatWave** (neither exposes a resource OCID in SQL catalogs).
+  - **OCI Autonomous Database** only when `V$PDBS.CLOUD_IDENTITY` cannot be read (for example, restricted privileges or a `MOUNTED` standby).
+  - **Remote OCI Compute VMs** matched by `display-name` (private-IP VMs require `--cloud-resource-id ocid1.instance.*` instead).
+- **Not required**:
+  - **Oracle Autonomous Database (19c/26ai) and Oracle 21c+ on OCI**, where `V$PDBS.CLOUD_IDENTITY` supplies the database OCID, compartment, and region automatically.
+  - **Any run passing `--cloud-resource-id <ocid>`**, since the collector reads `compartment-id` directly from the resource OCID.
+  - **Local runs on the database's own OCI Compute VM**, where IMDS (`169.254.169.254/opc/v2/instance/`) provides both the instance OCID and `compartmentId`.
+  - **Multicloud Oracle (`Oracle AI Database@Google Cloud`, `@AWS`, `@Azure`)**, where the host cloud CLI supplies the OCI OCID.
+
 Google Cloud's `ALIGN_PERCENTILE_95` aligner applies only to distribution metrics. For double-valued gauges (`cpu/utilization`, `memory/utilization`, `cpu/average_utilization`), the collector computes `stat_p95` from 60-second samples inside each 5-minute window.
 
 ### Amazon DocumentDB and Azure Cosmos DB for MongoDB
